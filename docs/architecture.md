@@ -65,7 +65,11 @@ Core properties:
 | `ctrlaltnaman-vault` | Private | Source of truth: every project (draft / published / archived), private files, originals | Owner + Admin App (Contents, Actions; **no Workflows permission**) |
 | `ctrlaltnaman-content` | Public | Published projects only; large downloads as GitHub Release assets | Owner + Publisher App (via the vault's publish workflow) |
 
-Per-project folder: `projects/<slug>/project.yaml`, `story.md`, `images/`, `files/` (≤ 25 MB each). Larger files → GitHub Releases (≤ 2 GiB per file, no bandwidth cap). Git LFS is not used.
+**Created 2026-12-01** under `github.com/CtrlAltNaman`. Settings applied to all three: Actions token read-only by default, only GitHub-owned Actions allowed, Actions cannot approve pull requests, Dependabot alerts on, wiki/projects off. Public repos (site, content) also have secret scanning + push protection, approval required for outside contributors' workflow runs, and a `protect-main` ruleset (main cannot be deleted or force-pushed).
+
+**Known gap:** on GitHub Free, private repositories cannot have rulesets, so the vault's `main` branch is not protected against force-push or deletion (GitHub returns "Upgrade to GitHub Pro"). Mitigations: only the owner and the Admin App can write; regular offline mirror backups (`git clone --mirror`, documented in the handover). Fix: GitHub Pro, which is free with the GitHub Student Developer Pack.
+
+Per-project folder: `projects/<slug>/project.yaml`, `images/`, `files/` (≤ 25 MB each). Larger files → GitHub Releases (≤ 2 GiB per file, no bandwidth cap). Git LFS is not used.
 
 ## 4. Admin authentication (card-free design)
 
@@ -123,6 +127,7 @@ Baseline: **₹0/month, no payment card anywhere.**
 | D8 | 2026-12-01 | `NS-` project numbers and C1–C4 complexity classes | Both editable in `site.yaml` |
 | D9 | 2026-12-01 | Astro 7.4 (current major) with TypeScript 6 | `@astrojs/check` does not yet support TypeScript 7 |
 | D10 | 2026-12-01 | Content model = one `project.yaml` per project with Markdown fields; honesty rules enforced by the schema | `packages/content/src/schema.ts` |
+| D11 | 2026-12-01 | Three repos created and hardened; commits use the GitHub no-reply address | Vault branch protection needs GitHub Pro (see §3) |
 
 ## 8. Phase status
 
