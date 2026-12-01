@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import Figure from '../components/Figure.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import Markdown from '../components/Markdown.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { LABELS, record } from '@ctrlaltnaman/content';
+import { loadContent, projectHref } from '../lib/content';
+
+const { site, projects } = await loadContent();
+const featured = projects.find((p) => p.data.featured) ?? projects[0];
+const others = projects.filter((p) => p !== featured).slice(0, 3);
+const rec = record(projects.map((p) => p.data));
+// The record panel appears once at least one board has been fabricated (decision at Checkpoint 2).
+const showRecord = rec.fabricated > 0;
+const pad = (n: number) => String(n).padStart(2, '0');
+const anyDemo = projects.some((p) => p.data.demo);
+const f = featured?.data;
+const heroFig = f?.figures?.find((x) => x.id === f.hero) ?? f?.figures?.[0];
+const links = [
+  { href: '/projects/', label: 'All projects', mark: '→' },
+  site.links.github && { href: site.links.github, label: 'GitHub', mark: '↗' },
+  site.links.linkedin && { href: site.links.linkedin, label: 'LinkedIn', mark: '↗' },
+  site.links.resume && { href: `/${site.links.resume}`, label: 'Résumé · PDF', mark: '↓' },
+].filter(Boolean) as { href: string; label: string; mark: string }[];
+---
+<Base sheet={{ title: `${site.brand} — PCB engineering portfolio`, dwg: `${site.projectPrefix}-000` }}>
+  <!-- A · Identity -->
+  <section class="zone zone--tight hero" data-zone="A" aria-labelledby="hero-h">
+    <div class="grid">
+      <h1 class="hero-title" id="hero-h">
+        <span class="sr-only">{site.owner} — printed circuit board design: </span>
+        {site.headline.map((word, i) => (
+          <span class="row"><span class="n" aria-hidden="true">{pad(i + 1)}</span><span class="w">{word}</span></span>
+        ))}
+      </h1>
+      <div class="ident">
+        <p class="label">Engineer</p>
+        <p class="name">{site.owner}</p>
+        <p class="bio">{site.intro}</p>
+        {site.placeholders && <p><span class="tag tag--red">Copy · placeholder</span></p>}
+        <ul class="linklist">
+          {links.map((l) => <li><a href={l.href}><span>{l.label}</span><span>{l.mark}</span></a></li>)}
+        </ul>
+      </div>
+      <p class="note"><span class="k">Note 1</span><span class="v">Every project states its fabrication and validation status. A board that has not been made or tested is labelled that way — no measurement on this site is estimated or invented.</span></p>
+    </div>
+  </section>
+
+  <!-- B · Selected boards -->
+  {featured && f && (
+    <section class="zone" data-zone="B" id="work" aria-labelledby="work-h">
+      <div class="grid">
+        <div class="sec-head"><p class="label">B — Drawing register</p><h2 id="work-h">Selected boards</h2><p class="meta label">{pad(projects.length)} entries{anyDemo && ' · demo'}</p></div>
+        <article class="feature" aria-labelledby="f1">
+          <Figure figure={heroFig} number="Fig. B-1" pending="Render pending" shape="standard" eager />
+          <div class="tblock-wrap">
+            <dl class="tblock">
+              <div><dt>Dwg no.</dt><dd>{f.id}</dd></div>
+              <div><dt>Rev</dt><dd>{f.revision}</dd></div>
+              <div class="span"><dt>Title</dt><dd class="big" id="f1">{f.title}</dd></div>
+              <div class="span"><dt>Category</dt><dd>{f.category}</dd></div>
+              <div><dt>Layers</dt><dd>{f.specs?.layers ?? '—'}</dd></div>
+              <div><dt>Board</dt><dd>{f.specs?.width && f.specs?.height ? `${f.specs.width.toFixed(1)} × ${f.specs.height.toFixed(1)} mm` : '—'}</dd></div>
+              <div><dt>Platform</dt><dd>{f.platform ?? '—'}</dd></div>
+              <div><dt>Complexity</dt><dd>{f.complexity ?? '—'}</dd></div>
+              <div class:list={['span', f.demo && 'attn']}><dt>Status</dt><dd>{f.demo ? 'Demonstration data — ' : ''}{LABELS.manufacturing[f.status.manufacturing].toLowerCase()}, {LABELS.validation[f.status.validation].toLowerCase()}</dd></div>
+            </dl>
+            <a class="tblock-go" href={projectHref(featured.id)}><span>Open sheet</span><span>→</span></a>
+          </div>
+        </article>
+        {others.length > 0 && (
+          <div class="reg-wrap">
+            <table class="register">
+              <caption class="sr-only">More projects</caption>
+              <thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col" class="opt">Category</th><th scope="col">Layers</th><th scope="col" class="opt">Platform</th><th scope="col">Status</th></tr></thead>
+              <tbody>{others.map((e) => <ProjectRow entry={e} />)}</tbody>
+            </table>
+          </div>
+        )}
+        <p class="all"><a class="btn btn--primary" href="/projects/"><span>All projects — filter &amp; search</span><span class="a">{pad(projects.length)} →</span></a></p>
+      </div>
+    </section>
+  )}
+
+  <!-- C · Record & capability -->
+  <section class="zone" data-zone="C" aria-labelledby="cap-h">
+    <div class="grid">
+      <div class="sec-head"><p class="label">C — {showRecord ? 'Record & capability' : 'Capability'}</p><h2 id="cap-h">What the work covers</h2></div>
+      {showRecord && (
+        <div class="rec-wrap">
+          <dl class="record">
+            <div><dt>Boards documented</dt><dd>{pad(rec.documented)}</dd></div>
+            <div><dt>Fabricated</dt><dd>{pad(rec.fabricated)}</dd></div>
+            <div><dt>Assembled</dt><dd>{pad(rec.assembled)}</dd></div>
+            <div><dt>Validated</dt><dd>{pad(rec.validated)}</dd></div>
+          </dl>
+          <p class="fine">Counted from the project pages when the site is built.</p>
+        </div>
+      )}
+      {site.capabilities?.map((c, i) => (
+        <div class="cap"><p class="label">{pad(i + 1)}</p><h3>{c.title}</h3><p>{c.text}</p></div>
+      ))}
+      {site.tools && (
+        <div class="tools"><span class="k label">EDA</span><ul>{site.tools.map((t) => <li>{t}</li>)}{site.placeholders && <li><span class="tag tag--red">Confirm list</span></li>}</ul></div>
+      )}
+    </div>
+  </section>
+
+  <!-- D · About -->
+  <section class="zone" data-zone="D" id="about" aria-labelledby="about-h">
+    <div class="grid">
+      <div class="sec-head"><p class="label">D — About</p><h2 id="about-h">{site.owner}</h2></div>
+      <div class="about-copy">
+        <Markdown source={site.about.lead} class="lead" prose={false} />
+        <Markdown source={site.about.body} />
+        {site.placeholders && <p><span class="tag tag--red">Copy · placeholder</span></p>}
+      </div>
+      <div class="about-side">
+        {site.about.facts && (
+          <dl>{site.about.facts.map((x) => <div><dt>{x.label}</dt><dd>{x.value}</dd></div>)}</dl>
+        )}
+        {site.links.resume && <a class="btn" href={`/${site.links.resume}`}><span>Download résumé</span><span class="a">PDF ↓</span></a>}
+      </div>
+    </div>
+  </section>
+
+  <!-- E · Contact -->
+  <ContactSection site={site} />
+</Base>

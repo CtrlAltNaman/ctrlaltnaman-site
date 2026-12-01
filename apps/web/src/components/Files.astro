@@ -1,0 +1,17 @@
+---
+import { formatBytes } from '@ctrlaltnaman/content';
+import { downloads, type ProjectEntry } from '../lib/content';
+interface Props { entry: ProjectEntry }
+const { entry } = Astro.props;
+const list = downloads(entry);
+---
+<ul class="files">
+  {list.map((f) => (
+    <li>
+      <span class="fmt">{f.format}</span>
+      <span class="fn">{f.name}<small>{f.label}{f.description && ` — ${f.description}`}</small></span>
+      <span class="sz">{formatBytes(f.size)}</span>
+      <a class="dl" href={f.href} download={f.url ? undefined : f.name}>Download ↓<span class="sr-only"> {f.label} ({f.format}, {formatBytes(f.size)})</span></a>
+    </li>
+  ))}
+</ul>

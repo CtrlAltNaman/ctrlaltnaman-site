@@ -1,0 +1,96 @@
+/* ==========================================================================
+   CtrlAltNaman — design tokens · Direction A "Sheet" (refined)
+   Single source of truth for colour, type, space, grid, rules and motion.
+   Phase 2 copies this file into the site unchanged.
+   ========================================================================== */
+
+:root {
+  /* ── Colour · light ("paper") ─────────────────────────────────────────
+     Monochrome. One functional accent: REDLINE — used only for revisions,
+     attention (failed / known issues), demonstration & placeholder marks,
+     destructive actions and the keyboard focus ring. Never decorative.   */
+  --paper:   #f1f0eb;   /* page background                                */
+  --paper-2: #e7e6df;   /* hover / raised fill                            */
+  --ink:     #121211;   /* text, heavy rules           16.4:1 on paper    */
+  --ink-2:   #46453f;   /* secondary text               8.4:1             */
+  --ink-3:   #66655f;   /* labels, annotations          5.1:1  (AA)       */
+  --hair:    #cecdc5;   /* hairline dividers (non-text)                   */
+  --hatch:   #8a8982;   /* hatch lines = "not done / not verified"        */
+  --red:     #b8281d;   /* redline                      5.5:1  (AA)       */
+  --on-ink:  #f1f0eb;   /* text on ink fills                              */
+  --on-red:  #ffffff;   /* text on redline fills                          */
+  --scrim:   rgb(18 18 17 / .55);
+
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  --f-sans:  "Archivo", "Helvetica Neue", Arial, sans-serif;            /* UI, headings   */
+  --f-serif: "Newsreader", Georgia, "Times New Roman", serif;           /* long reading   */
+  --f-mono:  "B612 Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; /* data, labels */
+  --read-wght: 400;     /* serif weight; lighter in dark mode to offset glow */
+
+  /* Scale — fluid between 360 px and 1440 px viewports */
+  --t-display: clamp(1.85rem, 7.1vw, 7rem);      /* homepage process rows    */
+  --t-title:   clamp(2rem, 4.8vw, 4.6rem);       /* page titles              */
+  --t-h2:      clamp(1.6rem, 3.3vw, 3.1rem);     /* section heads            */
+  --t-h3:      clamp(1.25rem, 2vw, 1.75rem);     /* sheet sub-sections       */
+  --t-h4:      1.0625rem;                        /* 17 px · block titles     */
+  --t-lead:    clamp(1.2rem, 1.55vw, 1.45rem);   /* serif lead paragraph     */
+  --t-read:    clamp(1.0625rem, 1.15vw, 1.1875rem); /* serif body 17–19 px   */
+  --t-body:    1rem;                             /* 16 px · UI body          */
+  --t-small:   .9375rem;                         /* 15 px                    */
+  --t-ui:      .8125rem;                         /* 13 px · uppercase UI     */
+  --t-data:    .8125rem;                         /* 13 px · mono data        */
+  --t-label:   .6875rem;                         /* 11 px · mono labels      */
+  --t-micro:   .625rem;                          /* 10 px · mono micro tags  */
+
+  /* Width axis of Archivo (font-stretch) */
+  --w-body: 100%;  --w-ui: 112%;  --w-head: 118%;  --w-display: 125%;
+
+  /* ── Space (4 px base) ──────────────────────────────────────────────── */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --section-y: clamp(40px, 6vw, 92px);
+
+  /* ── Grid & sheet frame ─────────────────────────────────────────────── */
+  --gutter:    clamp(14px, 1.8vw, 28px);
+  --frame:     44px;     /* margin holding the zone letters               */
+  --frame-max: 1760px;   /* sheet stops growing beyond this               */
+  --measure:   68ch;     /* max line length for reading text              */
+
+  /* ── Rules (all corners are square: radius is always 0) ────────────── */
+  --rule:      1px solid var(--ink);
+  --rule-2:    2px solid var(--ink);
+  --rule-3:    3px solid var(--ink);
+  --rule-hair: 1px solid var(--hair);
+  --rule-red:  2px solid var(--red);
+
+  /* ── Motion (subtle; disabled under prefers-reduced-motion) ─────────── */
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  --d1: 120ms;
+  --d2: 180ms;
+
+  /* ── Breakpoints (reference only; used literally in media queries) ──
+     ≤ 640 px  phone · ≤ 1000 px  tablet · > 1000 px  desktop             */
+
+  color-scheme: light;
+}
+
+/* ── Colour · dark ("lightbox") — designed, not inverted ─────────────── */
+[data-theme="dark"] {
+  --paper:   #151514;
+  --paper-2: #1e1e1c;
+  --ink:     #ebe9e2;   /* 15.0:1 */
+  --ink-2:   #b4b2ab;   /*  8.6:1 */
+  --ink-3:   #8f8d86;   /*  5.5:1 */
+  --hair:    #34332f;
+  --hatch:   #6d6b65;
+  --red:     #ff6b5d;   /*  6.5:1 */
+  --on-ink:  #151514;
+  --on-red:  #151514;
+  --scrim:   rgb(0 0 0 / .6);
+  --read-wght: 370;
+  color-scheme: dark;
+}
+
+@media (max-width: 640px) {
+  :root { --frame: 22px; }
+}

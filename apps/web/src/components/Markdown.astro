@@ -1,0 +1,9 @@
+---
+// Renders Markdown written in the admin. Output is sanitised in
+// @ctrlaltnaman/content (raw HTML dropped, strict allowlist), so set:html is safe here.
+import { renderMarkdown } from '@ctrlaltnaman/content';
+interface Props { source?: string | undefined; class?: string; prose?: boolean; bare?: boolean }
+const { source, class: className, prose = true, bare = false } = Astro.props;
+const html = renderMarkdown(source);
+---
+{html && (bare ? <Fragment set:html={html} /> : <div class:list={[prose && 'prose', className]} set:html={html} />)}

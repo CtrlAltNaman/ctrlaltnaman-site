@@ -1,0 +1,15 @@
+# DEMONSTRATION DATA — this board was not designed, fabricated or tested by Naman Singh.
+schema: 1
+id: NS-003
+title: Dual H-bridge motor controller
+summary: Demonstration entry. Two brushed-DC channels with per-channel current sensing.
+demo: true
+date: 2026-07
+category: Motor control
+application: Robotics
+complexity: C3
+platform: STM32G4
+status:
+  design: layout
+specs:
+  layers: 4

@@ -1,0 +1,24 @@
+{
+  "name": "@ctrlaltnaman/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CtrlAltNaman public portfolio site (static, Astro).",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@ctrlaltnaman/content": "0.1.0",
+    "@ctrlaltnaman/design": "0.1.0",
+    "astro": "7.4.13",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.19.4",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,15 @@
+# DEMONSTRATION DATA — this board was not designed, fabricated or tested by Naman Singh.
+schema: 1
+id: NS-005
+title: CAN-FD communication node
+summary: Demonstration entry. A compact bus node with an isolated transceiver.
+demo: true
+date: 2026-03
+category: Communication systems
+application: Automotive
+complexity: C1
+platform: STM32G0
+status:
+  design: released
+specs:
+  layers: 2

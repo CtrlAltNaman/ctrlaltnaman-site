@@ -1,0 +1,66 @@
+# Site-wide settings. Edited through the admin later; plain YAML until then.
+# Anything marked "placeholder" is temporary copy for Naman to replace.
+schema: 1
+brand: CtrlAltNaman
+owner: Naman Singh
+siteUrl: https://www.ctrlaltnaman.workers.dev
+projectPrefix: NS
+description: PCB design portfolio of Naman Singh — multilayer boards documented from schematic capture through layout, fabrication and bring-up.
+
+# Shows a red "placeholder" mark next to the bio, facts and tool list.
+placeholders: true
+
+# Homepage process headline (2–5 short words).
+headline: [Schematic, Layout, Fabrication, Bring-up]
+intro: Electronics engineering student and PCB designer. Multilayer boards from schematic to bring-up.
+
+about:
+  lead: >-
+    Placeholder. Two or three sentences in your own words: what kind of boards
+    you design, what you are studying, and what you want to work on next.
+  body: >-
+    Placeholder. One short paragraph on how you work — for example, how you
+    document decisions and verify boards. Keep it factual; the projects carry
+    the evidence.
+  facts:
+    - { label: Studying, value: Electronics engineering }
+    - { label: Focus, value: PCB design }
+    - { label: Open to, value: "Internships, roles, PCB work" }
+
+capabilities:
+  - { title: Capture, text: "Schematic capture, component selection, power tree and protection." }
+  - { title: Layout, text: "Stack-up planning, placement, multilayer routing, design-rule checks." }
+  - { title: Outputs, text: "Gerber and drill files, BOM, pick-and-place, assembly drawings." }
+  - { title: Validation, text: "Assembly, bring-up, measurement, debugging and revision." }
+
+tools: [KiCad, EasyEDA, Altium Designer, OrCAD]
+
+# Project categories (the "Category" filter). Add new ones here, not in code.
+categories:
+  - Embedded systems
+  - Power electronics
+  - Motor control
+  - Robotics
+  - Sensor interfaces
+  - Communication systems
+  - RF electronics
+  - High-speed digital
+  - Mixed-signal electronics
+  - Custom development boards
+
+complexity:
+  C1: 2 layers, low-speed signals, few supply rails.
+  C2: 4 layers, fine-pitch parts, several rails or USB.
+  C3: 6+ layers, controlled impedance, high current or mixed-signal partitioning.
+  C4: HDI / microvias, high-speed memory or SerDes, RF.
+
+# Public contact details. Leave a line out until it is real — missing links are hidden.
+links: {}
+#   github: https://github.com/<username>
+#   linkedin: https://www.linkedin.com/in/<profile>
+#   email: <address>
+#   resume: resume.pdf
+
+contact:
+  enabled: false
+  note: The contact form is switched on once email delivery has been set up and tested.

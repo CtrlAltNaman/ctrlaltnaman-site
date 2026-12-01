@@ -1,0 +1,58 @@
+---
+import '@ctrlaltnaman/design/tokens.css';
+import '@ctrlaltnaman/design/base.css';
+import '@ctrlaltnaman/design/components.css';
+import '../styles/pages.css';
+import Masthead from '../components/Masthead.astro';
+import TitleBlock from '../components/TitleBlock.astro';
+import { loadContent } from '../lib/content';
+import { THEME_INIT } from '../../theme-init.mjs';
+
+interface Props {
+  /** Page title without the brand; omit on the homepage. */
+  title?: string;
+  description?: string;
+  /** Title-block fields for this sheet. */
+  sheet: { title: string; dwg: string; rev?: string };
+  noindex?: boolean;
+}
+
+const { title, description, sheet, noindex = false } = Astro.props;
+const { site } = await loadContent();
+const fullTitle = title ? `${title} — ${site.brand}` : `${site.brand} — PCB design by ${site.owner}`;
+const canonical = new URL(Astro.url.pathname, site.siteUrl).href;
+const cols = Array.from({ length: 12 }, (_, i) => i + 1);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? site.description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Runs before first paint so the page never flashes the wrong theme (hash is in the CSP). -->
+    <script is:inline set:html={THEME_INIT} />
+
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="frame">
+      <div class="cols" aria-hidden="true">{cols.map((n) => <span>{n}</span>)}</div>
+      <Masthead site={site} />
+      <main id="main">
+        <slot />
+      </main>
+      <footer>
+        <TitleBlock title={sheet.title} dwg={sheet.dwg} rev={sheet.rev ?? 'A'} owner={site.owner} />
+        <div class="cols cols--bottom" aria-hidden="true">{cols.map((n) => <span>{n}</span>)}</div>
+      </footer>
+    </div>
+    <script>
+      import '../scripts/theme-toggle';
+    </script>
+  </body>
+</html>

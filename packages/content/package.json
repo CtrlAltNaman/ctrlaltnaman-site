@@ -1,0 +1,25 @@
+{
+  "name": "@ctrlaltnaman/content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Content model, validation (including honesty rules), safe Markdown rendering and derived helpers for CtrlAltNaman.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./markdown": "./src/markdown.ts",
+    "./derive": "./src/derive.ts"
+  },
+  "dependencies": {
+    "rehype-sanitize": "6.0.0",
+    "rehype-stringify": "10.0.1",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "unified": "11.0.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/hast": "3.0.4"
+  }
+}

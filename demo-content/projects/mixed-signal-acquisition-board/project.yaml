@@ -1,0 +1,14 @@
+# DEMONSTRATION DATA — this board was not designed, fabricated or tested by Naman Singh.
+schema: 1
+id: NS-006
+title: Mixed-signal acquisition board
+summary: Demonstration entry. A partitioned analogue front-end with a precision ADC.
+demo: true
+date: 2026-01
+category: Mixed-signal electronics
+application: Test & measurement
+complexity: C3
+status:
+  design: concept
+specs:
+  layers: 6

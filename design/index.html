@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CtrlAltNaman — Design · Checkpoint 2</title>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="system/tokens.css">
+<link rel="stylesheet" href="system/base.css">
+<link rel="stylesheet" href="system/components.css">
+<style>
+  .list { grid-column: 1 / -1; }
+  .list .register tbody th small { max-width: 70ch; }
+  .review { grid-column: 4 / span 8; }
+  .review li { margin: 8px 0; }
+  .old { grid-column: 4 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 1000px) { .review, .old { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar" role="note"><span>Design phase · Checkpoint 2</span><span>All project content is DEMONSTRATION DATA</span><span>Direction A “Sheet”, refined</span></div>
+
+<div class="frame">
+  <div class="cols" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  <header class="masthead">
+    <a class="wordmark" href="mockups/home.html"><span class="mod">Ctrl</span><span class="mod">Alt</span>Naman</a>
+    <nav class="nav" aria-label="Design"><a href="system/index.html">System</a><a href="mockups/home.html">Mockups</a><button type="button" data-theme-toggle>Theme: <span data-theme-label>Light</span></button></nav>
+  </header>
+
+  <main id="main">
+    <section class="zone zone--tight" data-zone="A" aria-labelledby="h-a">
+      <div class="grid">
+        <div class="sec-head"><p class="label">A — Checkpoint 2</p><h1 id="h-a">Design system &amp; mockups</h1><p class="meta label">Rev A · 2026-12-01</p></div>
+        <p class="lead review">Direction A “Sheet”, refined with a serif for long reading and hatching for anything not yet fabricated or tested. Every page below works in light and dark, on desktop, tablet and phone.</p>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="B" aria-labelledby="h-b">
+      <div class="grid">
+        <div class="sec-head"><p class="label">B — Sheets</p><h2 id="h-b">What to review</h2></div>
+        <div class="list">
+          <table class="register">
+            <caption class="sr-only">Design deliverables</caption>
+            <thead><tr><th scope="col">No.</th><th scope="col">Sheet</th><th scope="col" class="opt">Notes</th></tr></thead>
+            <tbody>
+              <tr><td class="id">DS</td><th scope="row"><a href="system/index.html">Design system</a><small>Principles, colour with contrast ratios, type scale, spacing, grid and the full parts library.</small></th><td class="opt">tokens.css is the single source of truth</td></tr>
+              <tr><td class="id">01</td><th scope="row"><a href="mockups/home.html">Homepage</a><small>Process headline, featured board with title block, register, record counts, short About, contact.</small></th><td class="opt">Projects carry the page</td></tr>
+              <tr><td class="id">02</td><th scope="row"><a href="mockups/projects.html">Projects</a><small>Search, seven filters, four sort orders and shareable filter links. Fully working.</small></th><td class="opt">18 / 18 automated checks pass</td></tr>
+              <tr><td class="id">03</td><th scope="row"><a href="mockups/project.html">Project page</a><small>All documentation sections: objectives, specs, stack-up, figures, decisions, manufacturing, testing, lessons, files.</small></th><td class="opt">Placeholder text doubles as writing guidance</td></tr>
+              <tr><td class="id">04</td><th scope="row"><a href="mockups/admin.html">Admin · overview</a><small>Counts, recently modified, GitHub sync status, activity from commit history.</small></th><td class="opt">Mock data</td></tr>
+              <tr><td class="id">05</td><th scope="row"><a href="mockups/admin-editor.html">Admin · project editor</a><small>Structured form, Markdown with live preview, test log with honesty checks, uploads, publish review, delete confirmation.</small></th><td class="opt">Mock data</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="C" aria-labelledby="h-c">
+      <div class="grid">
+        <div class="sec-head"><p class="label">C — How to review</p><h2 id="h-c">Three checks</h2></div>
+        <ol class="review prose">
+          <li>Use the <strong>Theme</strong> button on each sheet to compare light and dark.</li>
+          <li>Narrow the browser window to see the tablet and phone layouts.</li>
+          <li>On the Projects sheet, try the filters, then copy the address bar link into a new tab.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="D" aria-labelledby="h-d">
+      <div class="grid">
+        <div class="sec-head"><p class="label">D — Archive</p><h2 id="h-d">Earlier exploration</h2></div>
+        <p class="old"><a class="btn btn--sm" href="directions/a-sheet.html">Direction A · Sheet (chosen)</a><a class="btn btn--sm" href="directions/b-datasheet.html">Direction B · Datasheet</a><a class="btn btn--sm" href="directions/c-bench.html">Direction C · Bench</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <dl class="titleblock">
+      <div class="t"><dt>Title</dt><dd>CtrlAltNaman — design index</dd></div>
+      <div class="s2"><dt>Drawn</dt><dd>N. Singh</dd></div>
+      <div class="s2"><dt>Dwg no.</dt><dd>NS-DES</dd></div>
+      <div class="s1"><dt>Rev</dt><dd>A</dd></div>
+      <div class="s1"><dt>Sheet</dt><dd>1 / 1</dd></div>
+      <div class="s2"><dt>Date</dt><dd>2026-12-01</dd></div>
+    </dl>
+  </footer>
+</div>
+</body>
+</html>

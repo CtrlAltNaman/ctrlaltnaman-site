@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NS-001 ESP32-S3 development board — CtrlAltNaman (mockup)</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../system/tokens.css">
+<link rel="stylesheet" href="../system/base.css">
+<link rel="stylesheet" href="../system/components.css">
+<script src="project.js" defer></script>
+<style>
+  .p-crumbs { grid-column: 1 / -1; margin-bottom: var(--s5); }
+  .p-title { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: var(--s4); }
+  .p-title .did { font: 400 var(--t-data) var(--f-mono); color: var(--ink-3); }
+  .p-title h1 { font-weight: 800; font-stretch: var(--w-head); font-size: var(--t-title); line-height: .98; letter-spacing: -.025em; }
+  .p-meta { grid-column: 9 / -1; align-self: start; border-top: var(--rule-3); }
+  .p-meta dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .p-meta dl > div { padding: 8px 0 9px; border-bottom: var(--rule-hair); }
+  .p-meta dl > div:nth-child(odd) { padding-right: 12px; }
+  .p-meta dt { font: 400 var(--t-micro)/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .p-meta dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; font-stretch: 105%; }
+  .p-meta dd .tag { margin-top: 2px; }
+  .p-status { grid-column: 1 / -1; margin-top: var(--s6); }
+  .p-demo { grid-column: 1 / -1; margin-top: var(--s4); }
+  .p-hero { grid-column: 1 / -1; margin-top: var(--s6); }
+  .p-hero .fig-pending { aspect-ratio: 21 / 9; }
+  .objectives { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+  .objectives li { display: grid; grid-template-columns: 56px 1fr; padding: 10px 0; border-bottom: var(--rule-hair); font: var(--read-wght) var(--t-read)/1.45 var(--f-serif); }
+  .objectives b { font: 700 var(--t-data) var(--f-mono); padding-top: 3px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+  .lesson { border-top: var(--rule-2); padding-top: var(--s3); display: grid; grid-template-columns: 70px 1fr; gap: var(--s2) var(--s4); }
+  .lesson > b { font: 700 var(--t-data) var(--f-mono); }
+  .lesson dl { margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 6px var(--s4); }
+  .lesson dt { font: 400 var(--t-micro)/1.9 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .lesson dd { font: var(--read-wght) var(--t-read)/1.5 var(--f-serif); }
+  .repo { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s4); align-items: center; border: var(--rule); padding: var(--s3) var(--s4); }
+  .repo .mono { font-size: var(--t-data); overflow-wrap: anywhere; }
+  .pager-wrap { grid-column: 1 / -1; margin-top: var(--section-y); }
+  @media (max-width: 1000px) {
+    .p-title, .p-meta { grid-column: 1 / -1; }
+    .p-meta { margin-top: var(--s5); }
+    .two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .p-hero .fig-pending { aspect-ratio: 4 / 3; }
+    .lesson { grid-template-columns: 1fr; }
+    .lesson dl { grid-template-columns: 1fr; gap: 2px; }
+    .lesson dd { margin-bottom: 8px; }
+    .repo { grid-template-columns: 1fr; }
+    .dtable .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar" role="note"><span>Mockup · Project page</span><span>DEMONSTRATION DATA — this board does not exist; text is placeholder guidance</span><a href="../index.html">← Design index</a></div>
+
+<div class="frame">
+  <div class="cols" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  <header class="masthead">
+    <a class="wordmark" href="home.html" aria-label="CtrlAltNaman — home"><span class="mod">Ctrl</span><span class="mod">Alt</span>Naman</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="home.html#about">About</a>
+      <a href="home.html#contact">Contact</a>
+      <a href="#">Résumé ↓</a>
+      <button type="button" data-theme-toggle>Theme: <span data-theme-label>Light</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- A · Project header -->
+    <section class="zone zone--tight" data-zone="A" aria-labelledby="p-h">
+      <div class="grid">
+        <nav class="p-crumbs crumbs" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li><a href="projects.html">Projects</a></li><li aria-current="page">NS-001</li></ol></nav>
+        <div class="p-title">
+          <p class="did">DWG NS-001 · REV A</p>
+          <h1 id="p-h">ESP32-S3 development board</h1>
+          <p class="lead">Placeholder summary. One or two sentences: what the board is, who it is for, and the single most interesting engineering constraint.</p>
+        </div>
+        <div class="p-meta">
+          <dl>
+            <div><dt>Category</dt><dd>Custom development boards</dd></div>
+            <div><dt>Application</dt><dd>Prototyping</dd></div>
+            <div><dt>Date</dt><dd>2026-11</dd></div>
+            <div><dt>Complexity</dt><dd>C2 · Moderate</dd></div>
+            <div><dt>My role</dt><dd>Schematic, layout <span class="tag tag--red">Placeholder</span></dd></div>
+            <div><dt>Team</dt><dd>Solo <span class="tag tag--red">Placeholder</span></dd></div>
+            <div><dt>EDA tool</dt><dd>KiCad</dd></div>
+            <div><dt>Platform</dt><dd>ESP32-S3</dd></div>
+          </dl>
+        </div>
+        <dl class="status3 p-status">
+          <div data-state="partial"><dt>Design</dt><dd><span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Layout complete · not released</dd></div>
+          <div data-state="pending"><dt>Fabrication</dt><dd>Not fabricated</dd></div>
+          <div data-state="pending"><dt>Validation</dt><dd>Not tested</dd></div>
+        </dl>
+        <div class="alert alert--red p-demo" role="note"><strong>Demo</strong><div>Demonstration entry for design review. This board has not been designed, fabricated or tested by Naman Singh. Values show the format only.</div></div>
+        <figure class="fig p-hero"><div class="fig-pending"><span>3D render · top-side<em>Figure pending</em></span></div><figcaption><span><b>Fig. A-1</b> · 3D render, top side</span><span>Source: EDA 3D viewer export</span></figcaption></figure>
+      </div>
+    </section>
+
+    <!-- B · The sheet -->
+    <section class="zone" data-zone="B" aria-label="Project documentation">
+      <div class="grid">
+        <nav class="toc" aria-label="Sheet index">
+          <p class="label">Sheet index</p>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#objectives">Objectives &amp; requirements</a></li>
+            <li><a href="#specs">Specifications</a></li>
+            <li><a href="#docs">Design documentation</a></li>
+            <li><a href="#decisions">Design decisions</a></li>
+            <li><a href="#manufacturing">Manufacturing</a></li>
+            <li><a href="#testing">Testing &amp; validation</a></li>
+            <li><a href="#lessons">Challenges &amp; lessons</a></li>
+            <li><a href="#files">Files &amp; links</a></li>
+          </ol>
+        </nav>
+
+        <div class="sheet">
+          <!-- 1 -->
+          <section id="overview" aria-labelledby="h1s">
+            <h2 class="sh" id="h1s"><span class="sn">1</span>Overview</h2>
+            <div class="prose">
+              <p>Placeholder text, written as guidance. Open with the problem in two or three sentences: who needs this board, what it replaces, and what makes it non-trivial.</p>
+              <p>Then describe the board at a high level — the main blocks (power entry, regulation, MCU, interfaces) and how they connect. Long-form text on project pages is set in this serif for comfortable reading; labels and data stay in the sans and mono faces.</p>
+            </div>
+          </section>
+
+          <!-- 2 -->
+          <section id="objectives" aria-labelledby="h2s">
+            <h2 class="sh" id="h2s"><span class="sn">2</span>Objectives &amp; requirements</h2>
+            <h3 class="sub"><span class="sn">2.1</span>Design objectives</h3>
+            <ol class="objectives">
+              <li><b>O-1</b><span>Placeholder objective — a measurable goal, e.g. a size, a supply range or an interface.</span></li>
+              <li><b>O-2</b><span>Placeholder objective.</span></li>
+              <li><b>O-3</b><span>Placeholder objective.</span></li>
+            </ol>
+            <h3 class="sub"><span class="sn">2.2</span>Requirements</h3>
+            <table class="dtable">
+              <caption>Each requirement names how it will be verified. Status changes only when that check is done.</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col" class="hide-sm">Verified by</th><th scope="col" class="res">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">R-01</th><td>Operates from 5 V USB-C input</td><td class="hide-sm">Bench supply + DMM</td><td class="res"><span class="tag tag--hatch">Not verified</span></td></tr>
+                <tr><th scope="row">R-02</th><td>Native USB enumerates on a host PC</td><td class="hide-sm">Host PC</td><td class="res"><span class="tag tag--hatch">Not verified</span></td></tr>
+                <tr><th scope="row">R-03</th><td>Board outline within 65 × 45 mm</td><td class="hide-sm">Layout DRC</td><td class="res"><span class="tag tag--solid">Met in design</span></td></tr>
+              </tbody>
+            </table>
+            <h3 class="sub"><span class="sn">2.3</span>Constraints</h3>
+            <div class="prose"><ul><li>Placeholder — cost, size, fabrication-house capability, part availability.</li><li>Placeholder.</li></ul></div>
+          </section>
+
+          <!-- 3 -->
+          <section id="specs" aria-labelledby="h3s">
+            <h2 class="sh" id="h3s"><span class="sn">3</span>Specifications</h2>
+            <dl class="specs">
+              <div><dt>Dimensions</dt><dd>62.0 × 40.0 mm</dd></div>
+              <div><dt>Copper layers</dt><dd>4<small>SIG / GND / PWR / SIG</small></dd></div>
+              <div><dt>Thickness</dt><dd>1.6 mm</dd></div>
+              <div><dt>Copper</dt><dd>1 oz / 0.5 oz<small>outer / inner</small></dd></div>
+              <div><dt>Material</dt><dd>FR-4</dd></div>
+              <div><dt>Finish</dt><dd>ENIG</dd></div>
+              <div><dt>Input</dt><dd>5 V<small>USB-C</small></dd></div>
+              <div><dt>Main parts</dt><dd>ESP32-S3<small>+ LDO, USB ESD</small></dd></div>
+            </dl>
+            <p class="fine">Demonstration values. On real projects, unknown fields are omitted — never estimated.</p>
+            <h3 class="sub"><span class="sn">3.1</span>Stack-up</h3>
+            <ol class="stackup" aria-label="Layer stack-up, top to bottom">
+              <li class="mask"><span class="nm">Solder mask</span><span class="ly">Top</span><span class="band" aria-hidden="true"></span><span class="th">—</span></li>
+              <li class="cu"><span class="nm">L1 · Signal</span><span class="ly">F.Cu</span><span class="band" aria-hidden="true"></span><span class="th">35 µm</span></li>
+              <li class="pp"><span class="nm">Prepreg</span><span class="ly">Dielectric</span><span class="band" aria-hidden="true"></span><span class="th">0.21 mm</span></li>
+              <li class="cu"><span class="nm">L2 · Ground</span><span class="ly">In1.Cu</span><span class="band" aria-hidden="true"></span><span class="th">17.5 µm</span></li>
+              <li class="core"><span class="nm">Core</span><span class="ly">Dielectric</span><span class="band" aria-hidden="true"></span><span class="th">1.065 mm</span></li>
+              <li class="cu"><span class="nm">L3 · Power</span><span class="ly">In2.Cu</span><span class="band" aria-hidden="true"></span><span class="th">17.5 µm</span></li>
+              <li class="pp"><span class="nm">Prepreg</span><span class="ly">Dielectric</span><span class="band" aria-hidden="true"></span><span class="th">0.21 mm</span></li>
+              <li class="cu"><span class="nm">L4 · Signal</span><span class="ly">B.Cu</span><span class="band" aria-hidden="true"></span><span class="th">35 µm</span></li>
+              <li class="mask"><span class="nm">Solder mask</span><span class="ly">Bottom</span><span class="band" aria-hidden="true"></span><span class="th">—</span></li>
+            </ol>
+            <h3 class="sub"><span class="sn">3.2</span>Impedance</h3>
+            <table class="dtable">
+              <thead><tr><th scope="col">Net class</th><th scope="col">Target</th><th scope="col" class="hide-sm">Geometry</th><th scope="col" class="res">Measured</th></tr></thead>
+              <tbody><tr><th scope="row">USB D+/D−</th><td class="v">90 Ω diff.</td><td class="v hide-sm">From fab calculator</td><td class="res"><span class="tag tag--hatch">Not measured</span></td></tr></tbody>
+            </table>
+          </section>
+
+          <!-- 4 -->
+          <section id="docs" aria-labelledby="h4s">
+            <h2 class="sh" id="h4s"><span class="sn">4</span>Design documentation</h2>
+            <div class="figs">
+              <figure class="fig wide"><div class="fig-pending" style="aspect-ratio: 16 / 9"><span>Schematic · sheet 1 of 3<em>Figure pending</em></span></div><figcaption><span><b>Fig. 4-1</b> · Schematic, power entry</span><span>PDF in section 9</span></figcaption></figure>
+              <figure class="fig"><div class="fig-pending"><span>PCB layout · all layers<em>Figure pending</em></span></div><figcaption><span><b>Fig. 4-2</b> · Layout overview</span></figcaption></figure>
+              <figure class="fig"><div class="fig-pending"><span>Component placement<em>Figure pending</em></span></div><figcaption><span><b>Fig. 4-3</b> · Placement, top</span></figcaption></figure>
+              <figure class="fig"><div class="fig-pending"><span>Top-layer render<em>Figure pending</em></span></div><figcaption><span><b>Fig. 4-4</b> · Top render</span></figcaption></figure>
+              <figure class="fig"><div class="fig-pending"><span>Bottom-layer render<em>Figure pending</em></span></div><figcaption><span><b>Fig. 4-5</b> · Bottom render</span></figcaption></figure>
+            </div>
+            <p class="fine">Images are exports from the EDA tool. Original design files are in section 9; they are never opened by this website.</p>
+          </section>
+
+          <!-- 5 -->
+          <section id="decisions" aria-labelledby="h5s">
+            <h2 class="sh" id="h5s"><span class="sn">5</span>Design decisions</h2>
+            <article class="decision" aria-labelledby="d1">
+              <header><span class="did">D-01</span><span id="d1">Reference plane strategy</span><span class="topic">Grounding</span></header>
+              <dl class="adr">
+                <dt>Decision</dt><dd>Placeholder. What was chosen, in one sentence.</dd>
+                <dt>Alternatives</dt><dd>The options considered and rejected.</dd>
+                <dt>Rationale</dt><dd>Why this option won — constraints, trade-offs, references to datasheets or app notes.</dd>
+                <dt>Outcome</dt><dd>What testing later showed — or “not yet tested”.</dd>
+              </dl>
+            </article>
+            <details class="decision">
+              <summary><span class="did">D-02</span><span>Linear regulator vs buck converter</span><span class="topic">Power</span></summary>
+              <dl class="adr"><dt>Decision</dt><dd>Placeholder.</dd><dt>Rationale</dt><dd>Placeholder.</dd></dl>
+            </details>
+            <details class="decision">
+              <summary><span class="did">D-03</span><span>USB ESD protection placement</span><span class="topic">Protection</span></summary>
+              <dl class="adr"><dt>Decision</dt><dd>Placeholder.</dd><dt>Rationale</dt><dd>Placeholder.</dd></dl>
+            </details>
+            <p class="fine">Topics available: component selection · power · protection · signal integrity · thermal · grounding · routing · manufacturability. Only topics with content are shown.</p>
+          </section>
+
+          <!-- 6 -->
+          <section id="manufacturing" aria-labelledby="h6s">
+            <h2 class="sh" id="h6s"><span class="sn">6</span>Manufacturing</h2>
+            <div class="alert alert--hatch"><strong><span>Not fabricated</span></strong><div>No boards have been ordered. Photographs, assembly notes and fabrication observations appear here once boards exist.</div></div>
+            <h3 class="sub"><span class="sn">6.1</span>Fabrication specification (from design)</h3>
+            <table class="dtable">
+              <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Layers</th><td class="v">4</td></tr>
+                <tr><th scope="row">Min. track / space</th><td class="v">0.127 / 0.127 mm</td></tr>
+                <tr><th scope="row">Min. drill</th><td class="v">0.30 mm</td></tr>
+                <tr><th scope="row">Impedance control</th><td class="v">Requested</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 7 -->
+          <section id="testing" aria-labelledby="h7s">
+            <h2 class="sh" id="h7s"><span class="sn">7</span>Testing &amp; validation</h2>
+            <div class="alert alert--hatch"><strong><span>Not tested</span></strong><div>No measurements exist. A result is recorded only from a real measurement; “Pass” always shows the measured value and the instrument used.</div></div>
+            <table class="dtable">
+              <caption>Planned test log. Hatched = not run.</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col" class="hide-sm">Method</th><th scope="col" class="hide-sm">Expected</th><th scope="col">Measured</th><th scope="col" class="res">Result</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">T-01</th><td>Rail resistance to GND, unpowered</td><td class="hide-sm">DMM</td><td class="v hide-sm">&gt; 1 kΩ</td><td class="v">—</td><td class="res"><span class="tag tag--hatch">Not run</span></td></tr>
+                <tr><th scope="row">T-02</th><td>3V3 rail, no load</td><td class="hide-sm">DMM</td><td class="v hide-sm">3.3 V ± 3 %</td><td class="v">—</td><td class="res"><span class="tag tag--hatch">Not run</span></td></tr>
+                <tr><th scope="row">T-03</th><td>USB enumeration</td><td class="hide-sm">Host PC</td><td class="v hide-sm">Enumerates</td><td class="v">—</td><td class="res"><span class="tag tag--hatch">Not run</span></td></tr>
+                <tr><th scope="row">T-04</th><td>3V3 ripple under Wi-Fi load</td><td class="hide-sm">Oscilloscope</td><td class="v hide-sm">&lt; 50 mVpp</td><td class="v">—</td><td class="res"><span class="tag tag--hatch">Not run</span></td></tr>
+              </tbody>
+            </table>
+            <figure class="fig"><div class="fig-pending" style="aspect-ratio: 16 / 7"><span>Oscilloscope capture · T-04<em>Appears after measurement</em></span></div><figcaption><span><b>Fig. 7-1</b> · 3V3 ripple</span><span>Instrument, probe and settings listed here</span></figcaption></figure>
+          </section>
+
+          <!-- 8 -->
+          <section id="lessons" aria-labelledby="h8s">
+            <h2 class="sh" id="h8s"><span class="sn">8</span>Challenges &amp; lessons</h2>
+            <div class="lesson">
+              <b>C-01</b>
+              <dl>
+                <dt>Problem</dt><dd>Placeholder — what went wrong or what was hard.</dd>
+                <dt>Investigation</dt><dd>How it was debugged: measurements, hypotheses, what was ruled out.</dd>
+                <dt>Change</dt><dd>What was changed in the next revision.</dd>
+                <dt>Lesson</dt><dd>What you would do differently from the start.</dd>
+              </dl>
+            </div>
+            <h3 class="sub"><span class="sn">8.1</span>Future improvements</h3>
+            <div class="prose"><ul><li>Placeholder.</li><li>Placeholder.</li></ul></div>
+          </section>
+
+          <!-- 9 -->
+          <section id="files" aria-labelledby="h9s">
+            <h2 class="sh" id="h9s"><span class="sn">9</span>Files &amp; links</h2>
+            <div class="package">
+              <p><strong>Complete public package</strong>All approved files below in one ZIP, hosted on GitHub Releases.</p>
+              <a class="btn btn--primary" href="#" aria-disabled="true"><span>Download ZIP</span><span class="a">— MB ↓</span></a>
+            </div>
+            <ul class="files">
+              <li><span class="fmt">PDF</span><span class="fn">ns-001_schematic_rev-a.pdf<small>Schematic, 3 sheets</small></span><span class="sz">— KB</span><span class="dl">Demo · no file</span></li>
+              <li><span class="fmt">ZIP</span><span class="fn">ns-001_gerbers_rev-a.zip<small>Gerber + drill, fab-ready</small></span><span class="sz">— KB</span><span class="dl">Demo · no file</span></li>
+              <li><span class="fmt">CSV</span><span class="fn">ns-001_bom_rev-a.csv<small>Bill of materials</small></span><span class="sz">— KB</span><span class="dl">Demo · no file</span></li>
+              <li><span class="fmt">CSV</span><span class="fn">ns-001_pnp_rev-a.csv<small>Pick-and-place</small></span><span class="sz">— KB</span><span class="dl">Demo · no file</span></li>
+              <li><span class="fmt">KICAD</span><span class="fn">ns-001_kicad-project_rev-a.zip<small>.kicad_pro · .kicad_sch · .kicad_pcb</small></span><span class="sz">— KB</span><span class="dl">Demo · no file</span></li>
+              <li><span class="fmt">STEP</span><span class="fn">ns-001_board_rev-a.step<small>3D model</small></span><span class="sz">— MB</span><span class="dl">Demo · no file</span></li>
+            </ul>
+            <div class="repo"><span class="label">Repository</span><span class="mono">github.com/&lt;account&gt;/ctrlaltnaman-content · projects/ns-001</span><span class="tag tag--red">Placeholder</span></div>
+          </section>
+        </div>
+
+        <nav class="pager-wrap" aria-label="More projects">
+          <div class="pager">
+            <a href="project.html"><span class="label">← Previous</span><strong>NS-006 · Mixed-signal acquisition board</strong></a>
+            <a href="project.html"><span class="label">Next →</span><strong>NS-002 · Multilayer power management board</strong></a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <dl class="titleblock">
+      <div class="t"><dt>Title</dt><dd>ESP32-S3 development board</dd></div>
+      <div class="s2"><dt>Drawn</dt><dd>N. Singh</dd></div>
+      <div class="s2"><dt>Dwg no.</dt><dd>NS-001</dd></div>
+      <div class="s1"><dt>Rev</dt><dd>A</dd></div>
+      <div class="s1"><dt>Sheet</dt><dd>1 / 1</dd></div>
+      <div class="s2"><dt>Updated</dt><dd>2026-12-01</dd></div>
+    </dl>
+    <div class="cols cols--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  </footer>
+</div>
+</body>
+</html>

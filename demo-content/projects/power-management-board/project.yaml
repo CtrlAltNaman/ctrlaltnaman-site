@@ -1,0 +1,20 @@
+# DEMONSTRATION DATA — this board was not designed, fabricated or tested by Naman Singh.
+schema: 1
+id: NS-002
+title: Multilayer power management board
+summary: Demonstration entry. A multi-rail supply with sequencing and input protection.
+demo: true
+date: 2026-09
+category: Power electronics
+application: Industrial
+complexity: C3
+status:
+  design: schematic
+specs:
+  layers: 6
+  thickness: 1.6
+decisions:
+  - id: D-01
+    title: Sequencing method
+    topic: power
+    decision: Placeholder.

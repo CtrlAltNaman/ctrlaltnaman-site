@@ -1,0 +1,14 @@
+---
+interface Props { title: string; dwg: string; rev: string; owner: string }
+const { title, dwg, rev, owner } = Astro.props;
+const initials = owner.split(/\s+/).map((w, i, a) => (i < a.length - 1 ? `${w[0]}.` : w)).join(' ');
+const built = new Date().toISOString().slice(0, 10);
+---
+<dl class="titleblock">
+  <div class="t"><dt>Title</dt><dd>{title}</dd></div>
+  <div class="s2"><dt>Drawn</dt><dd>{initials}</dd></div>
+  <div class="s2"><dt>Dwg no.</dt><dd>{dwg}</dd></div>
+  <div class="s1"><dt>Rev</dt><dd>{rev}</dd></div>
+  <div class="s1"><dt>Sheet</dt><dd>1 / 1</dd></div>
+  <div class="s2"><dt>Built</dt><dd><time datetime={built}>{built}</time></dd></div>
+</dl>

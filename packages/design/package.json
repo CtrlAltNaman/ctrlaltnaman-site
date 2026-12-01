@@ -1,0 +1,17 @@
+{
+  "name": "@ctrlaltnaman/design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CtrlAltNaman design system: tokens, base styles, components and self-hosted fonts (Direction A 'Sheet').",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./css/tokens.css",
+    "./base.css": "./css/base.css",
+    "./components.css": "./css/components.css",
+    "./admin.css": "./css/admin.css"
+  },
+  "files": [
+    "css",
+    "fonts"
+  ]
+}

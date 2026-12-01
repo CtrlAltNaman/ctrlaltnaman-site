@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Home — CtrlAltNaman (mockup)</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../system/tokens.css">
+<link rel="stylesheet" href="../system/base.css">
+<link rel="stylesheet" href="../system/components.css">
+<style>
+  /* Page-specific layout only */
+  .hero-title { grid-column: 1 / span 9; border-top: var(--rule-3); }
+  .hero-title .row { display: grid; grid-template-columns: clamp(30px, 3.6vw, 56px) 1fr; align-items: start; border-bottom: var(--rule-hair); }
+  .hero-title .n { font: 400 var(--t-label)/1 var(--f-mono); color: var(--ink-3); padding-top: 1.05em; }
+  .hero-title .w { font-weight: 800; font-stretch: var(--w-display); font-size: var(--t-display); line-height: .94; letter-spacing: -.025em; text-transform: uppercase; padding: .06em 0 .02em; }
+  .ident { grid-column: 10 / -1; border-top: var(--rule-3); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .ident .name { font-weight: 700; font-stretch: var(--w-ui); font-size: 22px; line-height: 1.1; }
+  .ident .bio { font-size: var(--t-small); color: var(--ink-2); }
+  .ident .linklist { margin-top: 6px; }
+  .hero .note { margin-top: clamp(28px, 4vw, 56px); }
+  .reg-wrap { grid-column: 1 / -1; margin-top: clamp(28px, 4vw, 48px); }
+  .all { grid-column: 1 / -1; margin-top: var(--s5); display: flex; justify-content: flex-end; }
+  .rec-wrap { grid-column: 1 / -1; }
+  .rec-wrap .fine { margin-top: 8px; }
+  .cap { grid-column: span 3; border-top: var(--rule-3); padding-top: 12px; margin-top: clamp(36px, 5vw, 64px); }
+  .cap h3 { margin: 8px 0; font-weight: 750; font-stretch: 115%; font-size: 19px; letter-spacing: .01em; text-transform: uppercase; }
+  .cap p { color: var(--ink-2); font-size: var(--t-small); }
+  .tools { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: 36px; padding-top: 12px; border-top: var(--rule-hair); font: 400 var(--t-data) var(--f-mono); align-items: baseline; }
+  .tools .k { grid-column: 1 / span 3; }
+  .tools .v { grid-column: 4 / -1; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; }
+  .about-copy { grid-column: 4 / span 6; display: flex; flex-direction: column; gap: var(--s4); }
+  .about-side { grid-column: 10 / -1; display: flex; flex-direction: column; gap: var(--s3); }
+  .about-side dl { margin: 0; border-top: var(--rule); }
+  .about-side dl div { padding: 8px 0; border-bottom: var(--rule-hair); }
+  .about-side dt { font: 400 var(--t-micro)/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .about-side dd { margin: 2px 0 0; font-size: var(--t-small); }
+  .contact-copy { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 14px; color: var(--ink-2); }
+  .contact-copy dl { margin: 0; border-top: var(--rule); }
+  .contact-copy dl div { display: grid; grid-template-columns: 90px 1fr; padding: 9px 0; border-bottom: var(--rule-hair); font-size: 14px; color: var(--ink); }
+  .contact-copy dt { font: 400 var(--t-micro)/1.9 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .contact-copy dd { margin: 0; }
+  .contact .form-grid { grid-column: 6 / -1; }
+  @media (max-width: 1000px) {
+    .hero-title { grid-column: 1 / -1; }
+    .ident { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); margin-top: 36px; }
+    .ident .linklist { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+    .cap { grid-column: span 6; }
+    .tools .k, .tools .v { grid-column: 1 / -1; }
+    .about-copy, .about-side { grid-column: 1 / -1; }
+    .contact-copy, .contact .form-grid { grid-column: 1 / -1; }
+    .contact .form-grid { margin-top: 28px; }
+  }
+  @media (max-width: 640px) {
+    .ident { display: flex; }
+    .cap { grid-column: 1 / -1; }
+    .all .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar" role="note"><span>Mockup · Homepage</span><span>All project content is DEMONSTRATION DATA · bio, links and tool list are placeholders</span><a href="../index.html">← Design index</a></div>
+
+<div class="frame">
+  <div class="cols" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  <header class="masthead">
+    <a class="wordmark" href="home.html" aria-label="CtrlAltNaman — home"><span class="mod">Ctrl</span><span class="mod">Alt</span>Naman</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="projects.html">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Résumé ↓</a>
+      <button type="button" data-theme-toggle>Theme: <span data-theme-label>Light</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- A · Identity -->
+    <section class="zone zone--tight hero" data-zone="A" aria-labelledby="hero-h">
+      <div class="grid">
+        <h1 class="hero-title" id="hero-h">
+          <span class="sr-only">Naman Singh, printed circuit board design: </span>
+          <span class="row"><span class="n" aria-hidden="true">01</span><span class="w">Schematic</span></span>
+          <span class="row"><span class="n" aria-hidden="true">02</span><span class="w">Layout</span></span>
+          <span class="row"><span class="n" aria-hidden="true">03</span><span class="w">Fabrication</span></span>
+          <span class="row"><span class="n" aria-hidden="true">04</span><span class="w">Bring-up</span></span>
+        </h1>
+        <div class="ident">
+          <p class="label">Engineer</p>
+          <p class="name">Naman Singh</p>
+          <p class="bio">Electronics engineering student and PCB designer. Multilayer boards from schematic to bring-up.</p>
+          <p><span class="tag tag--red">Copy · placeholder</span></p>
+          <ul class="linklist">
+            <li><a href="projects.html"><span>All projects</span><span>→</span></a></li>
+            <li><a href="#"><span>GitHub</span><span>↗</span></a></li>
+            <li><a href="#"><span>LinkedIn</span><span>↗</span></a></li>
+            <li><a href="#"><span>Résumé · PDF</span><span>↓</span></a></li>
+          </ul>
+        </div>
+        <p class="note"><span class="k">Note 1</span><span class="v">Every project states its fabrication and validation status. A board that has not been made or tested is labelled that way — no measurement on this site is estimated or invented.</span></p>
+      </div>
+    </section>
+
+    <!-- B · Selected boards -->
+    <section class="zone" data-zone="B" id="work" aria-labelledby="work-h">
+      <div class="grid">
+        <div class="sec-head"><p class="label">B — Drawing register</p><h2 id="work-h">Selected boards</h2><p class="meta label">06 entries · demo</p></div>
+
+        <article class="feature" aria-labelledby="f1">
+          <figure class="fig">
+            <svg viewBox="0 0 800 470" role="img" aria-label="Placeholder drawing: a 62 by 40 millimetre board outline with four mounting holes and an antenna keep-out zone. Not a real layout.">
+              <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="svg-hair" stroke-width="1"/></pattern></defs>
+              <rect x="150" y="70" width="500" height="322" class="svg-ink" stroke-width="2.5"/>
+              <rect x="430" y="71" width="150" height="90" class="svg-hatch" stroke-dasharray="4 4"/>
+              <text x="505" y="184" class="svg-text" text-anchor="middle" font-size="11">ANT KEEP-OUT</text>
+              <g class="svg-ink" stroke-width="1.5"><circle cx="172" cy="92" r="9"/><circle cx="628" cy="92" r="9"/><circle cx="172" cy="370" r="9"/><circle cx="628" cy="370" r="9"/></g>
+              <g class="svg-hair" stroke-width="1">
+                <path d="M158 92h28M172 78v28M614 92h28M628 78v28M158 370h28M172 356v28M614 370h28M628 356v28"/>
+                <path d="M150 392v48M650 392v48M650 70h62M650 392h62M150 428h500M700 70v322"/>
+                <polyline points="160,424 150,428 160,432"/><polyline points="640,424 650,428 640,432"/>
+                <polyline points="696,80 700,70 704,80"/><polyline points="696,382 700,392 704,382"/>
+                <polyline points="172,92 110,40 40,40"/>
+              </g>
+              <text x="400" y="420" class="svg-text" text-anchor="middle">62.0</text>
+              <text class="svg-text" text-anchor="middle" transform="translate(722 231) rotate(-90)">40.0</text>
+              <text x="40" y="32" class="svg-text" font-size="11">MH1–MH4 · Ø3.2</text>
+              <text x="400" y="222" class="svg-text" text-anchor="middle">TOP-SIDE RENDER</text>
+              <text x="400" y="246" class="svg-red" text-anchor="middle">PLACEHOLDER — NOT A REAL LAYOUT</text>
+              <path class="svg-ink" stroke-width="1" d="M140 392h20M150 382v20"/>
+              <text x="132" y="410" class="svg-text" font-size="10" text-anchor="end">0,0</text>
+            </svg>
+            <figcaption><span><b>Fig. B-1</b> · Board outline, mm</span><span>Demo drawing</span></figcaption>
+          </figure>
+          <div class="tblock-wrap">
+          <dl class="tblock">
+            <div><dt>Dwg no.</dt><dd>NS-001</dd></div>
+            <div><dt>Rev</dt><dd>A</dd></div>
+            <div class="span"><dt>Title</dt><dd class="big" id="f1">ESP32-S3 development board</dd></div>
+            <div class="span"><dt>Category</dt><dd>Custom development boards</dd></div>
+            <div><dt>Layers</dt><dd>4</dd></div>
+            <div><dt>Board</dt><dd>62.0 × 40.0 mm</dd></div>
+            <div><dt>Platform</dt><dd>ESP32-S3</dd></div>
+            <div><dt>Complexity</dt><dd>C2</dd></div>
+            <div class="span attn"><dt>Status</dt><dd>Demonstration data — not fabricated, not tested</dd></div>
+          </dl>
+          <a class="tblock-go" href="project.html"><span>Open sheet</span><span>→</span></a>
+          </div>
+        </article>
+
+        <div class="reg-wrap">
+          <table class="register">
+            <caption class="sr-only">More projects, demonstration entries</caption>
+            <thead><tr><th scope="col">No.</th><th scope="col">Title</th><th scope="col" class="opt">Category</th><th scope="col">Layers</th><th scope="col" class="opt">Platform</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td class="id">NS-002</td><th scope="row"><a href="project.html">Multilayer power management board</a></th><td class="opt">Power electronics</td><td class="num" data-label="Layers">6</td><td class="opt">—</td><td><span class="tag tag--red">Demo</span></td></tr>
+              <tr><td class="id">NS-003</td><th scope="row"><a href="project.html">Dual H-bridge motor controller</a></th><td class="opt">Motor control</td><td class="num" data-label="Layers">4</td><td class="opt">STM32G4</td><td><span class="tag tag--red">Demo</span></td></tr>
+              <tr><td class="id">NS-004</td><th scope="row"><a href="project.html">Sensor interface board</a></th><td class="opt">Sensor interfaces</td><td class="num" data-label="Layers">4</td><td class="opt">RP2040</td><td><span class="tag tag--red">Demo</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="all"><a class="btn btn--primary" href="projects.html"><span>All projects — filter &amp; search</span><span class="a">06 →</span></a></p>
+      </div>
+    </section>
+
+    <!-- C · Record & capability -->
+    <section class="zone" data-zone="C" aria-labelledby="cap-h">
+      <div class="grid">
+        <div class="sec-head"><p class="label">C — Record &amp; capability</p><h2 id="cap-h">Design, fabrication, validation</h2></div>
+        <div class="rec-wrap">
+          <dl class="record">
+            <div><dt>Boards documented</dt><dd>06</dd></div>
+            <div><dt>Fabricated</dt><dd>00</dd></div>
+            <div><dt>Assembled</dt><dd>00</dd></div>
+            <div><dt>Validated</dt><dd>00</dd></div>
+          </dl>
+          <p class="fine">Counted automatically from project pages at build time — never typed by hand. Demo data: none of these boards exist.</p>
+        </div>
+        <div class="cap"><p class="label">01</p><h3>Capture</h3><p>Schematic capture, component selection, power tree and protection.</p></div>
+        <div class="cap"><p class="label">02</p><h3>Layout</h3><p>Stack-up planning, placement, multilayer routing, design-rule checks.</p></div>
+        <div class="cap"><p class="label">03</p><h3>Outputs</h3><p>Gerber and drill files, BOM, pick-and-place, assembly drawings.</p></div>
+        <div class="cap"><p class="label">04</p><h3>Validation</h3><p>Assembly, bring-up, measurement, debugging and revision.</p></div>
+        <div class="tools"><span class="k label">EDA</span><span class="v"><span>KiCad</span><span>EasyEDA</span><span>Altium Designer</span><span>OrCAD</span><span class="tag tag--red">Confirm list</span></span></div>
+      </div>
+    </section>
+
+    <!-- D · About -->
+    <section class="zone" data-zone="D" id="about" aria-labelledby="about-h">
+      <div class="grid">
+        <div class="sec-head"><p class="label">D — About</p><h2 id="about-h">Naman Singh</h2></div>
+        <div class="about-copy">
+          <p class="lead">Placeholder. Two or three sentences in your own words: what kind of boards you design, what you are studying, and what you want to work on next.</p>
+          <p class="muted">Placeholder. One short paragraph on how you work — for example, how you document decisions and verify boards. Keep it factual; the projects carry the evidence.</p>
+        </div>
+        <div class="about-side">
+          <dl>
+            <div><dt>Studying</dt><dd>Electronics engineering · placeholder</dd></div>
+            <div><dt>Focus</dt><dd>PCB design · placeholder</dd></div>
+            <div><dt>Open to</dt><dd>Internships, roles, PCB work · placeholder</dd></div>
+          </dl>
+          <a class="btn" href="#"><span>Download résumé</span><span class="a">PDF ↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E · Contact -->
+    <section class="zone contact" data-zone="E" id="contact" aria-labelledby="contact-h">
+      <div class="grid">
+        <div class="sec-head"><p class="label">E — Contact</p><h2 id="contact-h">Roles, internships, PCB work</h2></div>
+        <div class="contact-copy">
+          <p>Messages go straight to my inbox. Nothing you send is stored on this site.</p>
+          <dl>
+            <div><dt>Email</dt><dd>address · placeholder</dd></div>
+            <div><dt>LinkedIn</dt><dd>profile · placeholder</dd></div>
+            <div><dt>GitHub</dt><dd>profile · placeholder</dd></div>
+          </dl>
+        </div>
+        <form class="form-grid" aria-label="Contact form (mockup, not connected)" onsubmit="return false">
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field full"><label for="c-subj">Subject</label><input id="c-subj" name="subject" maxlength="120" required></div>
+          <div class="field full"><label for="c-msg"><span>Message</span><span>0 / 4000</span></label><textarea id="c-msg" name="message" rows="6" maxlength="4000" required></textarea></div>
+          <div class="form-actions"><p>Mockup — not connected. The live form adds a spam check (Turnstile) here.</p><button class="btn btn--primary" type="submit" disabled><span>Send message</span><span class="a">→</span></button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <dl class="titleblock">
+      <div class="t"><dt>Title</dt><dd>CtrlAltNaman — PCB engineering portfolio</dd></div>
+      <div class="s2"><dt>Drawn</dt><dd>N. Singh</dd></div>
+      <div class="s2"><dt>Dwg no.</dt><dd>NS-000</dd></div>
+      <div class="s1"><dt>Rev</dt><dd>A</dd></div>
+      <div class="s1"><dt>Sheet</dt><dd>1 / 1</dd></div>
+      <div class="s2"><dt>Updated</dt><dd>2026-12-01</dd></div>
+    </dl>
+    <div class="cols cols--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  </footer>
+</div>
+</body>
+</html>

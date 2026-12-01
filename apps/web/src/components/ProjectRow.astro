@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { LABELS, designStep } from '@ctrlaltnaman/content';
+import { projectHref, type ProjectEntry } from '../lib/content';
+
+interface Props { entry: ProjectEntry; withThumb?: boolean; withFacets?: boolean; showCategory?: boolean; showPlatform?: boolean; showComplexity?: boolean }
+const { entry, withThumb = false, withFacets = false, showCategory = true, showPlatform = true, showComplexity = false } = Astro.props;
+const p = entry.data;
+const step = designStep(p.status.design);
+const layersBucket = p.specs?.layers === undefined ? '' : p.specs.layers >= 8 ? '8+' : String(p.specs.layers);
+const hero = p.figures?.find((f) => f.id === p.hero) ?? p.figures?.[0];
+const facets = withFacets
+  ? {
+      'data-category': p.category,
+      'data-application': p.application ?? '',
+      'data-layers': layersBucket,
+      'data-complexity': p.complexity ?? '',
+      'data-platform': p.platform ?? 'None',
+      'data-design': p.status.design,
+      'data-fab': p.status.manufacturing,
+      'data-date': p.date,
+      'data-name': p.title,
+    }
+  : {};
+---
+<tr {...facets}>
+  {withThumb && (
+    <td class="thumb">
+      {hero ? <Image src={hero.src as ImageMetadata} alt="" width={160} height={120} fit="cover" /> : <span></span>}
+    </td>
+  )}
+  <td class="id">{p.id}{p.demo && <><br /><span class="tag tag--red">Demo</span></>}</td>
+  <th scope="row"><a href={projectHref(entry.id)}>{p.title}</a>{withThumb && <small>{p.summary.replace(/^Demonstration entry\.\s*/, '')}</small>}</th>
+  {showCategory && <td class="opt opt-wide">{p.category}</td>}
+  <td class="num" data-label="Layers">{p.specs?.layers ?? '—'}</td>
+  {showPlatform && <td class="opt">{p.platform ?? '—'}</td>}
+  {showComplexity && <td class="num opt">{p.complexity ?? '—'}</td>}
+  <td>
+    <div class="stat">
+      <span class="d"><span class="steps" aria-hidden="true">{[1, 2, 3, 4].map((n) => <i class:list={[n <= step && 'on']}></i>)}</span>{LABELS.designShort[p.status.design]}</span>
+      <span class:list={['tag', p.status.manufacturing === 'not-fabricated' ? 'tag--hatch' : 'tag--solid']}>{LABELS.manufacturing[p.status.manufacturing]}</span>
+    </div>
+  </td>
+</tr>

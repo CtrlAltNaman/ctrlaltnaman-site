@@ -1,0 +1,16 @@
+---
+import { LABELS, statusTones, designStep, type Project } from '@ctrlaltnaman/content';
+interface Props { status: Project['status']; class?: string }
+const { status, class: className } = Astro.props;
+const tones = statusTones(status);
+const step = designStep(status.design);
+const designText = status.design === 'layout' ? 'Layout complete · not released' : LABELS.design[status.design];
+---
+<dl class:list={['status3', className]}>
+  <div data-state={tones.design}>
+    <dt>Design</dt>
+    <dd><span class="steps" aria-hidden="true">{[1, 2, 3, 4].map((n) => <i class:list={[n <= step && 'on']}></i>)}</span>{designText}</dd>
+  </div>
+  <div data-state={tones.manufacturing}><dt>Fabrication</dt><dd>{LABELS.manufacturing[status.manufacturing]}</dd></div>
+  <div data-state={tones.validation}><dt>Validation</dt><dd>{LABELS.validation[status.validation]}</dd></div>
+</dl>

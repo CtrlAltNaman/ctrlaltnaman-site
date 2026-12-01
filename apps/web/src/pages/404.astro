@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/content';
+const { site } = await loadContent();
+---
+<Base title="Sheet not found" sheet={{ title: 'Sheet not found', dwg: `${site.projectPrefix}-404` }} noindex>
+  <section class="zone" data-zone="A" aria-labelledby="nf-h">
+    <div class="grid">
+      <div class="sec-head"><p class="label">Error 404</p><h1 id="nf-h">Sheet not found</h1></div>
+      <div class="nf">
+        <p class="lead">This drawing number is not in the register. It may have been renamed, archived or never published.</p>
+        <p><a class="btn btn--primary" href="/projects/"><span>Open the drawing register</span><span class="a">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</Base>

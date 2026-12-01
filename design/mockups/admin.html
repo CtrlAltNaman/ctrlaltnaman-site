@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Overview — CtrlAltNaman admin (mockup)</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../system/tokens.css">
+<link rel="stylesheet" href="../system/base.css">
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/admin.css">
+<style>
+  .counts .record dd { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+  .counts .record dt a { color: inherit; }
+  .hint-box { border: var(--rule-hair); padding: 10px 12px; font: 400 var(--t-label)/1.6 var(--f-mono); color: var(--ink-3); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar" role="note"><span>Mockup · Admin overview</span><span>MOCK DATA — names, numbers and commit IDs are invented to show the layout</span><a href="../index.html">← Design index</a></div>
+
+<div class="admin">
+  <header class="a-bar">
+    <a class="brand" href="admin.html"><span class="mod">Ctrl</span><span class="mod">Alt</span>Naman</a>
+    <span class="priv">Admin · private</span>
+    <p class="who">Signed in as <b>@github-handle</b><br>GitHub + passkey · session ends 18:40</p>
+    <a class="lnk" href="home.html">Live site ↗</a>
+    <button type="button">Sign out</button>
+  </header>
+
+  <aside class="a-side" aria-label="Admin">
+    <nav aria-label="Admin sections">
+      <ul>
+        <li><a href="admin.html" aria-current="page"><span>Overview</span></a></li>
+        <li><a href="admin-editor.html"><span>Projects</span><span class="n">07</span></a></li>
+        <li><a href="#activity"><span>Activity</span></a></li>
+        <li><a href="#"><span>Account &amp; sessions</span></a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="label">Sync</p>
+      <dl class="sync">
+        <div><dt>Vault (private)</dt><dd>3f9c2a1 · 4 min ago</dd></div>
+        <div><dt>Content (public)</dt><dd>81b0d4e · 2 days ago</dd></div>
+        <div><dt>Live site</dt><dd>Up to date</dd></div>
+      </dl>
+    </div>
+    <button class="btn btn--sm theme" type="button" data-theme-toggle>Theme: <span data-theme-label>Light</span></button>
+  </aside>
+
+  <main class="a-main" id="main">
+    <div class="a-head">
+      <h1>Overview</h1>
+      <div class="actions"><a class="btn btn--primary" href="admin-editor.html"><span>New project</span><span class="a">+</span></a></div>
+    </div>
+
+    <div class="a-grid">
+      <section class="a-sec c12 counts" aria-label="Project counts">
+        <dl class="record">
+          <div><dt><a href="#">Published</a></dt><dd>04</dd></div>
+          <div><dt><a href="#">Drafts</a></dt><dd>02</dd></div>
+          <div><dt><a href="#">Archived</a></dt><dd>01</dd></div>
+          <div><dt>Files awaiting checks</dt><dd>02</dd></div>
+        </dl>
+      </section>
+
+      <section class="a-sec c8" aria-labelledby="recent-h">
+        <h2 id="recent-h">Recently modified <span class="label">Newest first</span></h2>
+        <div class="scroll-x"><table class="a-table">
+          <thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col">State</th><th scope="col" class="hide-sm">Modified</th><th scope="col" class="act"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            <tr><td class="id">NS-001</td><th scope="row"><a href="admin-editor.html">ESP32-S3 development board</a></th><td><span class="tag">Draft</span> <span class="tag tag--red">Unpublished changes</span></td><td class="mono hide-sm">4 min ago</td><td class="act"><a class="btn btn--sm" href="admin-editor.html">Edit</a><a class="btn btn--sm" href="project.html">Preview</a></td></tr>
+            <tr><td class="id">NS-006</td><th scope="row"><a href="admin-editor.html">Mixed-signal acquisition board</a></th><td><span class="tag">Draft</span></td><td class="mono hide-sm">Yesterday</td><td class="act"><a class="btn btn--sm" href="admin-editor.html">Edit</a><a class="btn btn--sm" href="project.html">Preview</a></td></tr>
+            <tr><td class="id">NS-003</td><th scope="row"><a href="admin-editor.html">Dual H-bridge motor controller</a></th><td><span class="tag tag--solid">Published</span></td><td class="mono hide-sm">2 days ago</td><td class="act"><a class="btn btn--sm" href="admin-editor.html">Edit</a><a class="btn btn--sm" href="project.html">View</a></td></tr>
+            <tr><td class="id">NS-002</td><th scope="row"><a href="admin-editor.html">Multilayer power management board</a></th><td><span class="tag tag--solid">Published</span></td><td class="mono hide-sm">5 days ago</td><td class="act"><a class="btn btn--sm" href="admin-editor.html">Edit</a><a class="btn btn--sm" href="project.html">View</a></td></tr>
+            <tr><td class="id">NS-000</td><th scope="row"><a href="admin-editor.html">Breadboard adapter (old)</a></th><td><span class="tag tag--plain">Archived</span></td><td class="mono hide-sm">3 weeks ago</td><td class="act"><button class="btn btn--sm" type="button">Restore</button></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section class="a-sec c4" aria-labelledby="sync-h">
+        <h2 id="sync-h">GitHub sync</h2>
+        <dl class="sync-p">
+          <div><dt>Vault · private</dt><dd><span class="tag tag--solid">OK</span></dd><dd class="ref">main @ 3f9c2a1 · 4 min ago</dd></div>
+          <div><dt>Content · public</dt><dd><span class="tag tag--solid">OK</span></dd><dd class="ref">main @ 81b0d4e · 2 days ago</dd></div>
+          <div><dt>Live site</dt><dd><span class="tag tag--solid">Up to date</span></dd><dd class="ref">built from 81b0d4e · 2 days ago</dd></div>
+          <div><dt>Last publish run</dt><dd><span class="tag">Succeeded</span></dd><dd class="ref">NS-003 · 2 days ago · 1 min 48 s</dd></div>
+        </dl>
+        <p class="hint-box">Statuses come from GitHub and Cloudflare when this page loads. If either cannot be reached, the panel says so — it never shows a guessed state.</p>
+        <div class="alert alert--red"><strong>Check</strong><div>2 uploaded files are still being inspected on NS-001. They cannot be published until checks pass.</div></div>
+      </section>
+
+      <section class="a-sec c12" id="activity" aria-labelledby="act-h">
+        <h2 id="act-h">Activity <span class="label">From vault commit history</span></h2>
+        <ol class="log-list">
+          <li><time datetime="2026-12-01T14:32">14:32 today</time><span><span class="tag">Edit</span></span><span>NS-001 · specifications updated</span><a class="sha" href="#">3f9c2a1</a></li>
+          <li><time datetime="2026-12-01T14:20">14:20 today</time><span><span class="tag">Upload</span></span><span>NS-001 · 3 files added (2 pending checks)</span><a class="sha" href="#">a71e0b9</a></li>
+          <li><time datetime="2026-11-30T19:05">30 Nov</time><span><span class="tag">Edit</span></span><span>NS-006 · draft created</span><a class="sha" href="#">5c2d8e4</a></li>
+          <li><time datetime="2026-11-29T11:47">29 Nov</time><span><span class="tag tag--solid">Publish</span></span><span>NS-003 · 9 files made public</span><a class="sha" href="#">81b0d4e</a></li>
+          <li><time datetime="2026-11-10T09:12">10 Nov</time><span><span class="tag tag--plain">Archive</span></span><span>NS-000 · removed from public site</span><a class="sha" href="#">d40f7aa</a></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

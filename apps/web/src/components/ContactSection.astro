@@ -1,0 +1,39 @@
+---
+import type { Site } from '@ctrlaltnaman/content';
+interface Props { site: Site }
+const { site } = Astro.props;
+const direct = [
+  site.links.email && { k: 'Email', v: site.links.email, href: `mailto:${site.links.email}` },
+  site.links.linkedin && { k: 'LinkedIn', v: site.links.linkedin.replace(/^https:\/\/(www\.)?/, ''), href: site.links.linkedin },
+  site.links.github && { k: 'GitHub', v: site.links.github.replace(/^https:\/\//, ''), href: site.links.github },
+].filter(Boolean) as { k: string; v: string; href: string }[];
+// The form is only shown when it actually works (Phase 5 connects email delivery).
+// While placeholders are on, a clearly disabled preview is shown instead.
+const showForm = site.contact.enabled;
+const showPreview = !site.contact.enabled && site.placeholders;
+---
+<section class="zone" data-zone="E" id="contact" aria-labelledby="contact-h">
+  <div class="grid">
+    <div class="sec-head"><p class="label">E — Contact</p><h2 id="contact-h">Roles, internships, PCB work</h2></div>
+    <div class="contact-copy">
+      {showForm ? <p>Messages go straight to my inbox. Nothing you send is stored on this site.</p> : <p>{site.contact.note ?? 'Use the details below to get in touch.'}</p>}
+      {direct.length > 0 ? (
+        <dl>{direct.map((d) => <div><dt>{d.k}</dt><dd><a href={d.href}>{d.v}</a></dd></div>)}</dl>
+      ) : (
+        site.placeholders && <p><span class="tag tag--red">Contact details · not set yet</span></p>
+      )}
+    </div>
+    {(showForm || showPreview) && (
+      <form class="form-grid contact-form" method="post" action="/api/contact" aria-label={showForm ? 'Contact form' : 'Contact form (preview, not connected)'} novalidate>
+        <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required maxlength="100" disabled={!showForm} /></div>
+        <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200" disabled={!showForm} /></div>
+        <div class="field full"><label for="c-subj">Subject</label><input id="c-subj" name="subject" required maxlength="120" disabled={!showForm} /></div>
+        <div class="field full"><label for="c-msg">Message</label><textarea id="c-msg" name="message" rows="6" required maxlength="4000" disabled={!showForm}></textarea></div>
+        <div class="form-actions">
+          <p>{showForm ? 'Protected against spam. Your address is used only to reply.' : 'Preview — this form is not connected yet.'}</p>
+          <button class="btn btn--primary" type="submit" disabled={!showForm}><span>Send message</span><span class="a">→</span></button>
+        </div>
+      </form>
+    )}
+  </div>
+</section>

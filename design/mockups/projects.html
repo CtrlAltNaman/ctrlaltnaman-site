@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Projects — CtrlAltNaman (mockup)</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../system/tokens.css">
+<link rel="stylesheet" href="../system/base.css">
+<link rel="stylesheet" href="../system/components.css">
+<script src="projects.js" defer></script>
+<style>
+  .intro { grid-column: 4 / span 7; margin-top: calc(-1 * var(--s4)); }
+  .legend { margin-top: 10px; font-size: 13px; }
+  .legend summary { cursor: pointer; font: 400 var(--t-label) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; }
+  .legend dl { margin: 8px 0 0; display: grid; grid-template-columns: 28px 1fr; gap: 4px 8px; color: var(--ink-2); }
+  .legend dt { font: 700 12px var(--f-mono); color: var(--ink); }
+  .legend p { margin-top: 6px; font: 400 var(--t-label)/1.5 var(--f-mono); color: var(--red); }
+  .clear { margin-top: var(--s5); }
+  .stat { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .stat .d { font: 400 12px var(--f-mono); white-space: nowrap; }
+  .register .id .tag { margin-top: 6px; }
+  @media (max-width: 1280px) { .register .opt-wide { display: none; } }
+  @media (max-width: 1000px) { .intro { grid-column: 1 / -1; margin-top: 0; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar" role="note"><span>Mockup · Projects (filters work)</span><span>All project content is DEMONSTRATION DATA</span><a href="../index.html">← Design index</a></div>
+
+<div class="frame">
+  <div class="cols" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  <header class="masthead">
+    <a class="wordmark" href="home.html" aria-label="CtrlAltNaman — home"><span class="mod">Ctrl</span><span class="mod">Alt</span>Naman</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="home.html#about">About</a>
+      <a href="home.html#contact">Contact</a>
+      <a href="#">Résumé ↓</a>
+      <button type="button" data-theme-toggle>Theme: <span data-theme-label>Light</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="zone zone--tight" data-zone="A" aria-labelledby="pg-h">
+      <div class="grid">
+        <div class="sec-head">
+          <nav class="crumbs label" aria-label="Breadcrumb"><ol><li><a href="home.html">Home</a></li><li aria-current="page">Projects</li></ol></nav>
+          <h1 id="pg-h">Drawing register</h1>
+          <p class="meta label">06 entries · demo</p>
+        </div>
+        <p class="intro lead">Every board, with its stack-up, platform and an honest status. Filter by what matters to you; the link in the address bar keeps your filters.</p>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="B" aria-label="Project list">
+      <div class="grid">
+        <details class="filters" open data-filters-panel>
+          <summary>Filters <span class="mono" data-active-count></span></summary>
+          <form class="fbody" data-filters role="search" aria-label="Filter projects" onsubmit="return false">
+            <div class="search"><label class="sr-only" for="q">Search projects</label><input id="q" name="q" type="search" placeholder="Search — title, part, platform" autocomplete="off"></div>
+
+            <fieldset class="facet"><legend><span>Category</span></legend>
+              <label><input type="checkbox" name="category" value="Custom development boards"><span>Custom development boards</span><span class="n"></span></label>
+              <label><input type="checkbox" name="category" value="Power electronics"><span>Power electronics</span><span class="n"></span></label>
+              <label><input type="checkbox" name="category" value="Motor control"><span>Motor control</span><span class="n"></span></label>
+              <label><input type="checkbox" name="category" value="Sensor interfaces"><span>Sensor interfaces</span><span class="n"></span></label>
+              <label><input type="checkbox" name="category" value="Communication systems"><span>Communication systems</span><span class="n"></span></label>
+              <label><input type="checkbox" name="category" value="Mixed-signal electronics"><span>Mixed-signal electronics</span><span class="n"></span></label>
+            </fieldset>
+
+            <fieldset class="facet"><legend><span>Application</span></legend>
+              <label><input type="checkbox" name="application" value="Prototyping"><span>Prototyping</span><span class="n"></span></label>
+              <label><input type="checkbox" name="application" value="Industrial"><span>Industrial</span><span class="n"></span></label>
+              <label><input type="checkbox" name="application" value="Robotics"><span>Robotics</span><span class="n"></span></label>
+              <label><input type="checkbox" name="application" value="Test &amp; measurement"><span>Test &amp; measurement</span><span class="n"></span></label>
+              <label><input type="checkbox" name="application" value="Automotive"><span>Automotive</span><span class="n"></span></label>
+            </fieldset>
+
+            <fieldset class="facet"><legend><span>Copper layers</span></legend>
+              <label><input type="checkbox" name="layers" value="2"><span>2 layers</span><span class="n"></span></label>
+              <label><input type="checkbox" name="layers" value="4"><span>4 layers</span><span class="n"></span></label>
+              <label><input type="checkbox" name="layers" value="6"><span>6 layers</span><span class="n"></span></label>
+              <label><input type="checkbox" name="layers" value="8+"><span>8+ layers</span><span class="n"></span></label>
+            </fieldset>
+
+            <fieldset class="facet"><legend><span>Complexity</span></legend>
+              <label><input type="checkbox" name="complexity" value="C1"><span>C1 · Simple</span><span class="n"></span></label>
+              <label><input type="checkbox" name="complexity" value="C2"><span>C2 · Moderate</span><span class="n"></span></label>
+              <label><input type="checkbox" name="complexity" value="C3"><span>C3 · Advanced</span><span class="n"></span></label>
+              <label><input type="checkbox" name="complexity" value="C4"><span>C4 · Expert</span><span class="n"></span></label>
+              <details class="legend"><summary>What C1–C4 mean</summary>
+                <dl>
+                  <dt>C1</dt><dd>2 layers, low-speed signals, few rails.</dd>
+                  <dt>C2</dt><dd>4 layers, fine-pitch parts, several rails or USB.</dd>
+                  <dt>C3</dt><dd>6+ layers, controlled impedance, high current or mixed-signal partitioning.</dd>
+                  <dt>C4</dt><dd>HDI / microvias, high-speed memory or SerDes, RF.</dd>
+                </dl>
+                <p>Proposed definitions — edit to taste.</p>
+              </details>
+            </fieldset>
+
+            <fieldset class="facet"><legend><span>Platform</span></legend>
+              <label><input type="checkbox" name="platform" value="ESP32-S3"><span>ESP32-S3</span><span class="n"></span></label>
+              <label><input type="checkbox" name="platform" value="STM32G4"><span>STM32G4</span><span class="n"></span></label>
+              <label><input type="checkbox" name="platform" value="STM32G0"><span>STM32G0</span><span class="n"></span></label>
+              <label><input type="checkbox" name="platform" value="RP2040"><span>RP2040</span><span class="n"></span></label>
+              <label><input type="checkbox" name="platform" value="None"><span>No microcontroller</span><span class="n"></span></label>
+            </fieldset>
+
+            <fieldset class="facet"><legend><span>Design status</span></legend>
+              <label><input type="checkbox" name="design" value="Concept"><span>Concept</span><span class="n"></span></label>
+              <label><input type="checkbox" name="design" value="Schematic"><span>Schematic</span><span class="n"></span></label>
+              <label><input type="checkbox" name="design" value="Layout"><span>Layout</span><span class="n"></span></label>
+              <label><input type="checkbox" name="design" value="Released"><span>Released for fabrication</span><span class="n"></span></label>
+            </fieldset>
+
+            <fieldset class="facet"><legend><span>Manufacturing</span></legend>
+              <label><input type="checkbox" name="fab" value="Not fabricated"><span>Not fabricated</span><span class="n"></span></label>
+              <label><input type="checkbox" name="fab" value="Fabricated"><span>Fabricated (bare board)</span><span class="n"></span></label>
+              <label><input type="checkbox" name="fab" value="Assembled"><span>Assembled</span><span class="n"></span></label>
+            </fieldset>
+
+            <button class="btn btn--sm clear" type="button" data-clear><span>Clear all filters</span><span class="a">×</span></button>
+          </form>
+        </details>
+
+        <div class="results">
+          <div class="toolbar">
+            <p class="count" data-count aria-live="polite">6 of 6 projects</p>
+            <div class="sort"><label class="label" for="sort">Sort</label>
+              <select id="sort" data-sort>
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="name">Name A–Z</option>
+                <option value="complexity">Complexity</option>
+              </select>
+            </div>
+          </div>
+          <div class="chips" data-chips></div>
+
+          <table class="register" data-projects>
+            <caption class="sr-only">Projects, demonstration entries</caption>
+            <thead><tr><th scope="col" class="thumb"><span class="sr-only">Image</span></th><th scope="col">No.</th><th scope="col">Title</th><th scope="col" class="opt opt-wide">Category</th><th scope="col">Layers</th><th scope="col" class="opt">Platform</th><th scope="col" class="opt">Cx</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr data-category="Custom development boards" data-application="Prototyping" data-layers="4" data-platform="ESP32-S3" data-complexity="C2" data-design="Layout" data-fab="Not fabricated" data-date="2026-11" data-name="ESP32-S3 development board">
+                <td class="thumb"><span></span></td><td class="id">NS-001<br><span class="tag tag--red">Demo</span></td>
+                <th scope="row"><a href="project.html">ESP32-S3 development board</a><small>USB-C powered development board with native USB and broken-out GPIO.</small></th>
+                <td class="opt opt-wide">Custom development boards</td><td class="num" data-label="Layers">4</td><td class="opt">ESP32-S3</td><td class="num opt">C2</td>
+                <td><div class="stat"><span class="d"><span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Layout</span><span class="tag tag--hatch">Not fabricated</span></div></td>
+              </tr>
+              <tr data-category="Power electronics" data-application="Industrial" data-layers="6" data-platform="None" data-complexity="C3" data-design="Schematic" data-fab="Not fabricated" data-date="2026-09" data-name="Multilayer power management board">
+                <td class="thumb"><span></span></td><td class="id">NS-002<br><span class="tag tag--red">Demo</span></td>
+                <th scope="row"><a href="project.html">Multilayer power management board</a><small>Multi-rail supply with sequencing and input protection.</small></th>
+                <td class="opt opt-wide">Power electronics</td><td class="num" data-label="Layers">6</td><td class="opt">—</td><td class="num opt">C3</td>
+                <td><div class="stat"><span class="d"><span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>Schematic</span><span class="tag tag--hatch">Not fabricated</span></div></td>
+              </tr>
+              <tr data-category="Motor control" data-application="Robotics" data-layers="4" data-platform="STM32G4" data-complexity="C3" data-design="Layout" data-fab="Not fabricated" data-date="2026-07" data-name="Dual H-bridge motor controller">
+                <td class="thumb"><span></span></td><td class="id">NS-003<br><span class="tag tag--red">Demo</span></td>
+                <th scope="row"><a href="project.html">Dual H-bridge motor controller</a><small>Two brushed-DC channels with per-channel current sensing.</small></th>
+                <td class="opt opt-wide">Motor control</td><td class="num" data-label="Layers">4</td><td class="opt">STM32G4</td><td class="num opt">C3</td>
+                <td><div class="stat"><span class="d"><span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Layout</span><span class="tag tag--hatch">Not fabricated</span></div></td>
+              </tr>
+              <tr data-category="Sensor interfaces" data-application="Test &amp; measurement" data-layers="4" data-platform="RP2040" data-complexity="C2" data-design="Released" data-fab="Not fabricated" data-date="2026-05" data-name="Sensor interface board">
+                <td class="thumb"><span></span></td><td class="id">NS-004<br><span class="tag tag--red">Demo</span></td>
+                <th scope="row"><a href="project.html">Sensor interface board</a><small>Conditioning front-end for analogue and I²C sensors.</small></th>
+                <td class="opt opt-wide">Sensor interfaces</td><td class="num" data-label="Layers">4</td><td class="opt">RP2040</td><td class="num opt">C2</td>
+                <td><div class="stat"><span class="d"><span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Released</span><span class="tag tag--hatch">Not fabricated</span></div></td>
+              </tr>
+              <tr data-category="Communication systems" data-application="Automotive" data-layers="2" data-platform="STM32G0" data-complexity="C1" data-design="Released" data-fab="Not fabricated" data-date="2026-03" data-name="CAN-FD communication node">
+                <td class="thumb"><span></span></td><td class="id">NS-005<br><span class="tag tag--red">Demo</span></td>
+                <th scope="row"><a href="project.html">CAN-FD communication node</a><small>Compact bus node with an isolated transceiver.</small></th>
+                <td class="opt opt-wide">Communication systems</td><td class="num" data-label="Layers">2</td><td class="opt">STM32G0</td><td class="num opt">C1</td>
+                <td><div class="stat"><span class="d"><span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Released</span><span class="tag tag--hatch">Not fabricated</span></div></td>
+              </tr>
+              <tr data-category="Mixed-signal electronics" data-application="Test &amp; measurement" data-layers="6" data-platform="None" data-complexity="C3" data-design="Concept" data-fab="Not fabricated" data-date="2026-01" data-name="Mixed-signal acquisition board">
+                <td class="thumb"><span></span></td><td class="id">NS-006<br><span class="tag tag--red">Demo</span></td>
+                <th scope="row"><a href="project.html">Mixed-signal acquisition board</a><small>Partitioned analogue front-end with a precision ADC.</small></th>
+                <td class="opt opt-wide">Mixed-signal electronics</td><td class="num" data-label="Layers">6</td><td class="opt">—</td><td class="num opt">C3</td>
+                <td><div class="stat"><span class="d"><span class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>Concept</span><span class="tag tag--hatch">Not fabricated</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty" data-empty hidden><strong>No boards match.</strong><p class="muted">Remove a filter or clear the search.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <dl class="titleblock">
+      <div class="t"><dt>Title</dt><dd>CtrlAltNaman — drawing register</dd></div>
+      <div class="s2"><dt>Drawn</dt><dd>N. Singh</dd></div>
+      <div class="s2"><dt>Dwg no.</dt><dd>NS-REG</dd></div>
+      <div class="s1"><dt>Rev</dt><dd>A</dd></div>
+      <div class="s1"><dt>Sheet</dt><dd>1 / 1</dd></div>
+      <div class="s2"><dt>Updated</dt><dd>2026-12-01</dd></div>
+    </dl>
+    <div class="cols cols--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  </footer>
+</div>
+</body>
+</html>

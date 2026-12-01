@@ -1,0 +1,265 @@
+---
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/Figure.astro';
+import Status from '../../components/Status.astro';
+import Markdown from '../../components/Markdown.astro';
+import Files from '../../components/Files.astro';
+import { LABELS, resultTag } from '@ctrlaltnaman/content';
+import { loadContent, projectHref, downloads, type ProjectEntry } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const { projects } = await loadContent();
+  return projects.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null },
+  }));
+}
+
+interface Props { entry: ProjectEntry; prev: ProjectEntry | null; next: ProjectEntry | null }
+const { entry, prev, next } = Astro.props;
+const { site } = await loadContent();
+const p = entry.data;
+const figs = p.figures ?? [];
+const fabricated = p.status.manufacturing !== 'not-fabricated';
+
+const hero = figs.find((f) => f.id === p.hero) ?? figs.find((f) => f.kind === 'render-3d' || f.kind === 'render-top');
+const DOC_KINDS = ['render-3d', 'render-top', 'render-bottom', 'schematic', 'layout', 'placement', 'routing', 'stackup', 'mechanical', 'other'];
+const docFigs = figs.filter((f) => f !== hero && DOC_KINDS.includes(f.kind));
+const fabFigs = figs.filter((f) => f.kind === 'photo-fabrication' || f.kind === 'photo-assembly');
+const testFigs = figs.filter((f) => f.kind === 'scope-capture' || f.kind === 'measurement');
+const files = downloads(entry);
+
+const s = p.specs ?? {};
+const specCells = [
+  s.width && s.height && { k: 'Dimensions', v: `${s.width.toFixed(1)} × ${s.height.toFixed(1)} mm` },
+  s.layers && { k: 'Copper layers', v: String(s.layers), small: s.stackup?.filter((l) => l.type === 'copper').map((l) => l.name.split('·').pop()?.trim()).join(' / ') },
+  s.thickness && { k: 'Thickness', v: `${s.thickness} mm` },
+  s.copperOuter && { k: 'Copper', v: s.copperInner ? `${s.copperOuter} oz / ${s.copperInner} oz` : `${s.copperOuter} oz`, small: s.copperInner ? 'outer / inner' : 'outer' },
+  s.material && { k: 'Material', v: s.material },
+  s.finish && { k: 'Finish', v: s.finish },
+  s.voltage && { k: 'Supply', v: s.voltage },
+  s.power && { k: 'Power', v: s.power },
+  p.platform && { k: 'Platform', v: p.platform },
+].filter(Boolean) as { k: string; v: string; small?: string }[];
+
+const obj = p.objectives;
+const tests = p.testing?.tests ?? [];
+const sections = [
+  { id: 'overview', title: 'Overview', show: Boolean(p.overview) },
+  { id: 'objectives', title: 'Objectives & requirements', show: Boolean(obj && (obj.problem || obj.goals?.length || obj.requirements?.length || obj.constraints?.length)) },
+  { id: 'specs', title: 'Specifications', show: specCells.length > 0 || Boolean(s.stackup?.length || s.impedance?.length || s.mainComponents?.length || s.connectors?.length) },
+  { id: 'docs', title: 'Design documentation', show: docFigs.length > 0 },
+  { id: 'decisions', title: 'Design decisions', show: Boolean(p.decisions?.length) },
+  { id: 'manufacturing', title: 'Manufacturing', show: fabricated || fabFigs.length > 0 || Boolean(p.manufacturing) },
+  { id: 'testing', title: 'Testing & validation', show: tests.length > 0 || Boolean(p.testing?.setup) || p.status.validation !== 'not-tested' },
+  { id: 'lessons', title: 'Challenges & lessons', show: Boolean(p.challenges?.length || p.improvements?.length) },
+  { id: 'files', title: 'Files & links', show: files.length > 0 || Boolean(p.repository) },
+].filter((x) => x.show);
+const num = (id: string) => sections.findIndex((x) => x.id === id) + 1;
+const has = (id: string) => sections.some((x) => x.id === id);
+const monthName = new Date(`${p.date}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+let figNo = 0;
+const nextFig = (n: number) => `Fig. ${n}-${++figNo}`;
+const bandClass = { copper: 'cu', prepreg: 'pp', core: 'core', mask: 'mask' } as const;
+---
+<Base title={`${p.id} ${p.title}`} description={p.summary} sheet={{ title: p.title, dwg: p.id, rev: p.revision }}>
+  <section class="zone zone--tight" data-zone="A" aria-labelledby="p-h">
+    <div class="grid">
+      <nav class="p-crumbs crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/projects/">Projects</a></li><li aria-current="page">{p.id}</li></ol></nav>
+      <div class="p-title">
+        <p class="did">DWG {p.id} · REV {p.revision}</p>
+        <h1 id="p-h">{p.title}</h1>
+        <p class="lead">{p.summary}</p>
+      </div>
+      <div class="p-meta">
+        <dl>
+          <div><dt>Category</dt><dd>{p.category}</dd></div>
+          {p.application && <div><dt>Application</dt><dd>{p.application}</dd></div>}
+          <div><dt>Date</dt><dd><time datetime={p.date}>{monthName}</time></dd></div>
+          {p.complexity && <div><dt>Complexity</dt><dd><abbr title={site.complexity[p.complexity]}>{p.complexity}</abbr></dd></div>}
+          {p.role && <div><dt>My role</dt><dd>{p.role}</dd></div>}
+          {p.team && <div><dt>Team</dt><dd>{p.team}</dd></div>}
+          {p.tools && <div><dt>EDA tool</dt><dd>{p.tools.join(', ')}</dd></div>}
+          {p.platform && <div><dt>Platform</dt><dd>{p.platform}</dd></div>}
+        </dl>
+      </div>
+      <Status status={p.status} class="p-status" />
+      {p.demo && <div class="alert alert--red p-demo" role="note"><strong>Demo</strong><div>Demonstration entry. This board has not been designed, fabricated or tested by {site.owner}; values show the format only.</div></div>}
+      <Figure figure={hero} number="Fig. A-1" pending="Render pending" shape="cinema" class="p-hero" sizes="100vw" eager />
+    </div>
+  </section>
+
+  <section class="zone" data-zone="B" aria-label="Project documentation">
+    <div class="grid">
+      {sections.length > 1 && (
+        <nav class="toc" aria-label="Sheet index">
+          <p class="label">Sheet index</p>
+          <ol>{sections.map((x) => <li><a href={`#${x.id}`}>{x.title}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="sheet">
+        {has('overview') && (
+          <section id="overview" aria-labelledby="h-overview">
+            <h2 class="sh" id="h-overview"><span class="sn">{num('overview')}</span>Overview</h2>
+            <Markdown source={p.overview} />
+          </section>
+        )}
+
+        {has('objectives') && obj && (
+          <section id="objectives" aria-labelledby="h-objectives">
+            <h2 class="sh" id="h-objectives"><span class="sn">{num('objectives')}</span>Objectives &amp; requirements</h2>
+            {obj.problem && <><h3 class="sub">Problem</h3><Markdown source={obj.problem} /></>}
+            {obj.goals && obj.goals.length > 0 && (
+              <><h3 class="sub">Design objectives</h3>
+              <ol class="objectives">{obj.goals.map((g, i) => <li><b>O-{String(i + 1).padStart(2, '0')}</b><span>{g}</span></li>)}</ol></>
+            )}
+            {obj.requirements && obj.requirements.length > 0 && (
+              <><h3 class="sub">Requirements</h3>
+              <table class="dtable">
+                <caption>Each requirement names how it is verified. Its status changes only when that check is done.</caption>
+                <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col" class="hide-sm">Verified by</th><th scope="col" class="res">Status</th></tr></thead>
+                <tbody>{obj.requirements.map((r) => (
+                  <tr><th scope="row">{r.id}</th><td>{r.text}</td><td class="hide-sm">{r.verifiedBy ?? '—'}</td><td class="res"><span class={`tag tag--${resultTag(r.status)}`}>{LABELS.requirement[r.status]}</span></td></tr>
+                ))}</tbody>
+              </table></>
+            )}
+            {obj.constraints && obj.constraints.length > 0 && <><h3 class="sub">Constraints</h3><ul class="prose">{obj.constraints.map((c) => <li>{c}</li>)}</ul></>}
+          </section>
+        )}
+
+        {has('specs') && (
+          <section id="specs" aria-labelledby="h-specs">
+            <h2 class="sh" id="h-specs"><span class="sn">{num('specs')}</span>Specifications</h2>
+            {specCells.length > 0 && (
+              <dl class="specs">{specCells.map((c) => <div><dt>{c.k}</dt><dd>{c.v}{c.small && <small>{c.small}</small>}</dd></div>)}</dl>
+            )}
+            {Boolean(s.mainComponents?.length || s.connectors?.length) && (
+              <table class="dtable">
+                <tbody>
+                  {s.mainComponents && s.mainComponents.length > 0 && <tr><th scope="row">Main parts</th><td>{s.mainComponents.join(' · ')}</td></tr>}
+                  {s.connectors && s.connectors.length > 0 && <tr><th scope="row">Connectors</th><td>{s.connectors.join(' · ')}</td></tr>}
+                </tbody>
+              </table>
+            )}
+            {p.demo && <p class="fine">Demonstration values. On real projects, unknown fields are omitted — never estimated.</p>}
+            {s.stackup && s.stackup.length > 0 && (
+              <><h3 class="sub">Stack-up</h3>
+              <ol class="stackup" aria-label="Layer stack-up, top to bottom">
+                {s.stackup.map((l) => (
+                  <li class={bandClass[l.type]}><span class="nm">{l.name}</span><span class="ly">{l.layer ?? LABELS.stack[l.type]}</span><span class="band" aria-hidden="true"></span><span class="th">{l.thickness ?? '—'}</span></li>
+                ))}
+              </ol></>
+            )}
+            {s.impedance && s.impedance.length > 0 && (
+              <><h3 class="sub">Impedance</h3>
+              <table class="dtable">
+                <thead><tr><th scope="col">Net class</th><th scope="col">Target</th><th scope="col" class="hide-sm">Geometry</th><th scope="col" class="res">Measured</th></tr></thead>
+                <tbody>{s.impedance.map((z) => (
+                  <tr><th scope="row">{z.net}</th><td class="v">{z.target}</td><td class="hide-sm">{z.geometry ?? '—'}</td><td class="res">{z.measured ? <span class="v">{z.measured}</span> : <span class="tag tag--hatch">Not measured</span>}</td></tr>
+                ))}</tbody>
+              </table></>
+            )}
+          </section>
+        )}
+
+        {has('docs') && (
+          <section id="docs" aria-labelledby="h-docs">
+            <h2 class="sh" id="h-docs"><span class="sn">{num('docs')}</span>Design documentation</h2>
+            <div class="figs">{docFigs.map((f, i) => <Figure figure={f} number={nextFig(num('docs'))} class={i === 0 || f.kind === 'schematic' ? 'wide' : undefined} />)}</div>
+          </section>
+        )}
+
+        {has('decisions') && (
+          <section id="decisions" aria-labelledby="h-decisions">
+            <h2 class="sh" id="h-decisions"><span class="sn">{num('decisions')}</span>Design decisions</h2>
+            {p.decisions!.map((d, i) => (
+              <details class="decision" open={i === 0}>
+                <summary><span class="did">{d.id}</span><span>{d.title}</span><span class="topic">{LABELS.topic[d.topic]}</span></summary>
+                <dl class="adr">
+                  <dt>Decision</dt><dd><Markdown source={d.decision} bare /></dd>
+                  {d.alternatives && <><dt>Alternatives</dt><dd><Markdown source={d.alternatives} bare /></dd></>}
+                  {d.rationale && <><dt>Rationale</dt><dd><Markdown source={d.rationale} bare /></dd></>}
+                  {d.outcome && <><dt>Outcome</dt><dd><Markdown source={d.outcome} bare /></dd></>}
+                </dl>
+              </details>
+            ))}
+          </section>
+        )}
+
+        {has('manufacturing') && (
+          <section id="manufacturing" aria-labelledby="h-manufacturing">
+            <h2 class="sh" id="h-manufacturing"><span class="sn">{num('manufacturing')}</span>Manufacturing</h2>
+            {!fabricated && <div class="alert alert--hatch"><strong><span>Not fabricated</span></strong><div>No boards have been made yet. Photographs and fabrication notes appear here once they exist.</div></div>}
+            <Markdown source={p.manufacturing?.notes} />
+            {p.manufacturing?.fabSpec && p.manufacturing.fabSpec.length > 0 && (
+              <><h3 class="sub">Fabrication specification{!fabricated && ' (from design)'}</h3>
+              <table class="dtable">
+                <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th></tr></thead>
+                <tbody>{p.manufacturing.fabSpec.map((x) => <tr><th scope="row">{x.parameter}</th><td class="v">{x.value}</td></tr>)}</tbody>
+              </table></>
+            )}
+            {p.manufacturing?.assembly && <><h3 class="sub">Assembly</h3><Markdown source={p.manufacturing.assembly} /></>}
+            {fabFigs.length > 0 && <div class="figs">{fabFigs.map((f) => <Figure figure={f} number={nextFig(num('manufacturing'))} />)}</div>}
+          </section>
+        )}
+
+        {has('testing') && (
+          <section id="testing" aria-labelledby="h-testing">
+            <h2 class="sh" id="h-testing"><span class="sn">{num('testing')}</span>Testing &amp; validation</h2>
+            {p.status.validation === 'not-tested' && <div class="alert alert--hatch"><strong><span>Not tested</span></strong><div>No measurements exist yet. A result is recorded only from a real measurement, with the measured value shown.</div></div>}
+            {p.testing?.setup && <><h3 class="sub">Test setup</h3><Markdown source={p.testing.setup} /></>}
+            {tests.length > 0 && (
+              <table class="dtable">
+                <caption>{tests.every((t) => t.result === 'not-run') ? 'Planned tests. Hatched = not run.' : 'Test log.'}</caption>
+                <thead><tr><th scope="col">ID</th><th scope="col">Check</th><th scope="col" class="hide-sm">Method</th><th scope="col" class="hide-sm">Expected</th><th scope="col">Measured</th><th scope="col" class="res">Result</th></tr></thead>
+                <tbody>{tests.map((t) => (
+                  <tr><th scope="row">{t.id}</th><td>{t.check}{t.instrument && <><br /><span class="micro">{t.instrument}</span></>}</td><td class="hide-sm">{t.method ?? '—'}</td><td class="v hide-sm">{t.expected ?? '—'}</td><td class="v">{t.measured ?? '—'}</td><td class="res"><span class={`tag tag--${resultTag(t.result)}`}>{LABELS.result[t.result]}</span></td></tr>
+                ))}</tbody>
+              </table>
+            )}
+            {testFigs.length > 0 && <div class="figs">{testFigs.map((f) => <Figure figure={f} number={nextFig(num('testing'))} />)}</div>}
+          </section>
+        )}
+
+        {has('lessons') && (
+          <section id="lessons" aria-labelledby="h-lessons">
+            <h2 class="sh" id="h-lessons"><span class="sn">{num('lessons')}</span>Challenges &amp; lessons</h2>
+            {p.challenges?.map((c) => (
+              <div class="lesson">
+                <b>{c.id}</b>
+                <dl>
+                  <dt>Problem</dt><dd class="prose"><Markdown source={c.problem} bare /></dd>
+                  {c.investigation && <><dt>Investigation</dt><dd class="prose"><Markdown source={c.investigation} bare /></dd></>}
+                  {c.change && <><dt>Change</dt><dd class="prose"><Markdown source={c.change} bare /></dd></>}
+                  {c.lesson && <><dt>Lesson</dt><dd class="prose"><Markdown source={c.lesson} bare /></dd></>}
+                </dl>
+              </div>
+            ))}
+            {p.improvements && p.improvements.length > 0 && <><h3 class="sub">Future improvements</h3><ul class="prose">{p.improvements.map((x) => <li>{x}</li>)}</ul></>}
+          </section>
+        )}
+
+        {has('files') && (
+          <section id="files" aria-labelledby="h-files">
+            <h2 class="sh" id="h-files"><span class="sn">{num('files')}</span>Files &amp; links</h2>
+            {files.length > 0 && <Files entry={entry} />}
+            {files.length > 0 && files.every((f) => f.host === 'Local preview') && <p class="fine">Local preview: downloads are served by this site. In production they come from the public GitHub repository.</p>}
+            {p.repository && <div class="repo"><span class="label">Repository</span><a href={p.repository}>{p.repository.replace('https://', '')}</a></div>}
+          </section>
+        )}
+      </div>
+
+      {(prev || next) && (
+        <nav class="pager-wrap" aria-label="More projects">
+          <div class="pager">
+            {prev ? <a href={projectHref(prev.id)}><span class="label">← Previous</span><strong>{prev.data.id} · {prev.data.title}</strong></a> : <span></span>}
+            {next && <a href={projectHref(next.id)}><span class="label">Next →</span><strong>{next.data.id} · {next.data.title}</strong></a>}
+          </div>
+        </nav>
+      )}
+    </div>
+  </section>
+  <script>
+    import '../../scripts/toc';
+  </script>
+</Base>

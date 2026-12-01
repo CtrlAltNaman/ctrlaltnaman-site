@@ -1,0 +1,12 @@
+# Store text with LF line endings so builds and hashes match on Windows and Linux (CI).
+* text=auto eol=lf
+
+# Binary files — never touch their bytes.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.avif  binary
+*.woff2 binary
+*.pdf   binary
+*.zip   binary

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Edit NS-001 — CtrlAltNaman admin (mockup)</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../system/tokens.css">
+<link rel="stylesheet" href="../system/base.css">
+<link rel="stylesheet" href="../system/components.css">
+<link rel="stylesheet" href="../system/admin.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar" role="note"><span>Mockup · Admin project editor</span><span>MOCK DATA · controls are not connected</span><a href="../index.html">← Design index</a></div>
+
+<div class="admin">
+  <header class="a-bar">
+    <a class="brand" href="admin.html"><span class="mod">Ctrl</span><span class="mod">Alt</span>Naman</a>
+    <span class="priv">Admin · private</span>
+    <p class="who">Signed in as <b>@github-handle</b><br>GitHub + passkey · session ends 18:40</p>
+    <a class="lnk" href="home.html">Live site ↗</a>
+    <button type="button">Sign out</button>
+  </header>
+
+  <aside class="a-side" aria-label="Admin">
+    <nav aria-label="Admin sections">
+      <ul>
+        <li><a href="admin.html"><span>Overview</span></a></li>
+        <li><a href="admin-editor.html" aria-current="page"><span>Projects</span><span class="n">07</span></a></li>
+        <li><a href="admin.html#activity"><span>Activity</span></a></li>
+        <li><a href="#"><span>Account &amp; sessions</span></a></li>
+      </ul>
+    </nav>
+    <button class="btn btn--sm theme" type="button" data-theme-toggle>Theme: <span data-theme-label>Light</span></button>
+  </aside>
+
+  <main class="a-main" id="main">
+    <div class="a-head">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="admin.html">Admin</a></li><li><a href="admin.html">Projects</a></li><li aria-current="page">NS-001</li></ol></nav>
+      <div>
+        <h1>ESP32-S3 development board</h1>
+        <p class="meta"><span class="tag">Draft</span><span class="tag tag--red">Unpublished changes</span><span>Saved to vault 2 min ago · 3f9c2a1</span></p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="project.html"><span>Preview</span><span class="a">↗</span></a>
+        <button class="btn" type="button">Save draft</button>
+        <a class="btn btn--primary" href="#publish"><span>Publish…</span></a>
+      </div>
+    </div>
+
+    <form class="ed" onsubmit="return false" aria-label="Edit project NS-001">
+      <nav class="toc" aria-label="Editor sections">
+        <p class="label">Sections</p>
+        <ol>
+          <li><a href="#e-basics" aria-current="true">Basics</a></li>
+          <li><a href="#e-status">Status</a></li>
+          <li><a href="#e-specs">Specifications</a></li>
+          <li><a href="#e-story">Write-up</a></li>
+          <li><a href="#e-tests">Testing</a></li>
+          <li><a href="#e-files">Files</a></li>
+          <li><a href="#publish">Publish</a></li>
+          <li><a href="#danger">Archive / delete</a></li>
+        </ol>
+      </nav>
+
+      <div class="ed-body">
+        <!-- 1 Basics -->
+        <fieldset id="e-basics">
+          <legend><span class="sn">1</span>Basics</legend>
+          <div class="form-grid g3">
+            <div class="field full"><label for="t">Project title</label><input id="t" value="ESP32-S3 development board"></div>
+            <div class="field"><label for="no">Project no.</label><input id="no" value="NS-001" readonly><span class="hint">Assigned automatically</span></div>
+            <div class="field"><label for="slug">Web address</label><input id="slug" value="esp32-s3-dev-board"><span class="hint">/projects/esp32-s3-dev-board</span></div>
+            <div class="field"><label for="date">Date</label><input id="date" type="month" value="2026-11"></div>
+            <div class="field full"><label for="sum"><span>Short summary</span><span>148 / 240</span></label><textarea id="sum" rows="2">Placeholder summary. One or two sentences: what the board is, who it is for, and the most interesting constraint.</textarea></div>
+            <div class="field select"><label for="cat">Category</label><select id="cat"><option>Custom development boards</option><option>Embedded systems</option><option>Power electronics</option></select></div>
+            <div class="field select"><label for="app">Application</label><select id="app"><option>Prototyping</option><option>Industrial</option></select></div>
+            <div class="field select"><label for="cx">Complexity</label><select id="cx"><option>C2 · Moderate</option></select></div>
+            <div class="field"><label for="role">My role</label><input id="role" value="Schematic, layout"></div>
+            <div class="field"><label for="team">Team</label><input id="team" value="Solo"></div>
+            <div class="field select"><label for="eda">EDA tool</label><select id="eda"><option>KiCad</option><option>EasyEDA</option><option>Altium Designer</option><option>OrCAD</option></select></div>
+          </div>
+          <label class="check"><input type="checkbox" checked> <span>Mark as demonstration data — shows a DEMO banner on every view of this project.</span></label>
+        </fieldset>
+
+        <!-- 2 Status -->
+        <fieldset id="e-status">
+          <legend><span class="sn">2</span>Status</legend>
+          <div class="form-grid g3">
+            <div class="field select"><label for="sd">Design stage</label><select id="sd"><option>Concept</option><option>Schematic</option><option selected>Layout</option><option>Released for fabrication</option></select></div>
+            <div class="field select"><label for="sm">Manufacturing</label><select id="sm"><option>Not fabricated</option><option>Fabricated (bare board)</option><option>Assembled</option></select></div>
+            <div class="field select"><label for="sv">Validation</label><select id="sv"><option>Not tested</option><option>Partially tested</option><option>Validated</option><option>Issues found</option></select></div>
+          </div>
+          <p class="help">“Validated” can only be chosen when every planned test has a recorded result with a measured value or attached capture.</p>
+        </fieldset>
+
+        <!-- 3 Specifications -->
+        <fieldset id="e-specs">
+          <legend><span class="sn">3</span>Specifications</legend>
+          <p class="help">Leave a field empty if unknown. Empty fields are hidden on the public page — never guessed.</p>
+          <div class="form-grid g4">
+            <div class="field"><label for="w">Width</label><span class="unit"><input id="w" value="62.0" inputmode="decimal"><span>mm</span></span></div>
+            <div class="field"><label for="h">Height</label><span class="unit"><input id="h" value="40.0" inputmode="decimal"><span>mm</span></span></div>
+            <div class="field select"><label for="ly">Copper layers</label><select id="ly"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></div>
+            <div class="field"><label for="th">Thickness</label><span class="unit"><input id="th" value="1.6" inputmode="decimal"><span>mm</span></span></div>
+            <div class="field"><label for="co">Copper, outer</label><span class="unit"><input id="co" value="1"><span>oz</span></span></div>
+            <div class="field"><label for="ci">Copper, inner</label><span class="unit"><input id="ci" value="0.5"><span>oz</span></span></div>
+            <div class="field"><label for="fin">Surface finish</label><input id="fin" value="ENIG"></div>
+            <div class="field"><label for="mat">Material</label><input id="mat" value="FR-4"></div>
+            <div class="field"><label for="v">Operating voltage</label><input id="v" value="5 V (USB-C)"></div>
+            <div class="field"><label for="pw">Power</label><input id="pw" placeholder="Unknown — leave empty"></div>
+            <div class="field"><label for="pl">Platform</label><input id="pl" value="ESP32-S3"></div>
+            <div class="field"><label for="cn">Connectors</label><input id="cn" value="USB-C, 2 × 20 headers"></div>
+          </div>
+          <div class="scroll-x"><table class="rows" aria-label="Stack-up">
+            <thead><tr><th scope="col">Layer</th><th scope="col">Type</th><th scope="col">Thickness</th><th scope="col" class="x"><span class="sr-only">Remove</span></th></tr></thead>
+            <tbody>
+              <tr><td><input aria-label="Layer 1 name" value="L1 · Signal"></td><td><select aria-label="Layer 1 type"><option>Copper</option></select></td><td><input aria-label="Layer 1 thickness" value="35 µm"></td><td class="x"><button class="btn btn--sm" type="button" aria-label="Remove layer 1">×</button></td></tr>
+              <tr><td><input aria-label="Layer 2 name" value="Prepreg"></td><td><select aria-label="Layer 2 type"><option>Prepreg</option></select></td><td><input aria-label="Layer 2 thickness" value="0.21 mm"></td><td class="x"><button class="btn btn--sm" type="button" aria-label="Remove layer 2">×</button></td></tr>
+              <tr><td><input aria-label="Layer 3 name" value="L2 · Ground"></td><td><select aria-label="Layer 3 type"><option>Copper</option></select></td><td><input aria-label="Layer 3 thickness" value="17.5 µm"></td><td class="x"><button class="btn btn--sm" type="button" aria-label="Remove layer 3">×</button></td></tr>
+            </tbody>
+          </table></div>
+          <p><button class="btn btn--sm" type="button">+ Add layer</button></p>
+        </fieldset>
+
+        <!-- 4 Write-up -->
+        <fieldset id="e-story">
+          <legend><span class="sn">4</span>Write-up</legend>
+          <p class="help">One editor per page section: Overview, Objectives, Decisions, Manufacturing, Challenges. Markdown — **bold**, lists, links, tables. Raw HTML is not allowed and is removed.</p>
+          <div class="md">
+            <div><div class="bar"><span class="label">Overview · Markdown</span><span class="label">412 words</span></div>
+              <textarea aria-label="Overview (Markdown)">## Why this board exists
+
+Placeholder text. Open with the problem in two or three sentences.
+
+- Main blocks: power entry, regulation, MCU, interfaces
+- What makes it **non-trivial**</textarea></div>
+            <div><div class="bar"><span class="label">Preview · as published</span></div>
+              <div class="pv prose"><h4>Why this board exists</h4><p>Placeholder text. Open with the problem in two or three sentences.</p><ul><li>Main blocks: power entry, regulation, MCU, interfaces</li><li>What makes it <strong>non-trivial</strong></li></ul></div></div>
+          </div>
+        </fieldset>
+
+        <!-- 5 Testing -->
+        <fieldset id="e-tests">
+          <legend><span class="sn">5</span>Testing</legend>
+          <div class="scroll-x"><table class="rows" aria-label="Test log">
+            <thead><tr><th scope="col" class="w-id">ID</th><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Measured</th><th scope="col" class="w-res">Result</th><th scope="col" class="x"><span class="sr-only">Remove</span></th></tr></thead>
+            <tbody>
+              <tr><td><input aria-label="Test ID" value="T-01"></td><td><input aria-label="Check" value="Rail resistance to GND"></td><td><input aria-label="Expected" value="&gt; 1 kΩ"></td><td><input aria-label="Measured" value=""></td><td><select aria-label="Result"><option>Not run</option></select></td><td class="x"><button class="btn btn--sm" type="button" aria-label="Remove T-01">×</button></td></tr>
+              <tr><td><input aria-label="Test ID" value="T-02"></td><td><input aria-label="Check" value="3V3 rail, no load"></td><td><input aria-label="Expected" value="3.3 V ± 3 %"></td><td class="is-error"><input aria-label="Measured" value="" aria-invalid="true" aria-describedby="t2e"><span class="err" id="t2e">✕ A pass needs a measured value or an attached capture.</span></td><td class="is-error"><select aria-label="Result" aria-describedby="t2e"><option>Pass</option></select></td><td class="x"><button class="btn btn--sm" type="button" aria-label="Remove T-02">×</button></td></tr>
+            </tbody>
+          </table></div>
+          <p><button class="btn btn--sm" type="button">+ Add test</button></p>
+        </fieldset>
+
+        <!-- 6 Files -->
+        <fieldset id="e-files">
+          <legend><span class="sn">6</span>Files</legend>
+          <div class="drop">
+            <strong>Drop files here, or <button class="btn btn--sm" type="button">Choose files</button></strong>
+            <p>PDF · PNG · JPG · WEBP · ZIP · CSV · XLSX · STEP · STL · KiCad · EasyEDA · Altium · OrCAD exports. Up to 25 MB each (larger files go to GitHub Releases, up to ~95 MB here). Photos are resized and their location data removed before upload.</p>
+          </div>
+          <ul class="queue" aria-label="Uploads in progress">
+            <li><span class="fn">ns-001_top-render.png<small>3.1 MB · Render</small></span><progress class="meter" max="100" value="64" aria-label="Uploading ns-001_top-render.png">64%</progress><span class="tag">Uploading 64%</span></li>
+            <li><span class="fn">ns-001_gerbers_rev-a.zip<small>412 KB · Gerber</small></span><progress class="meter" max="100" value="100" aria-label="Uploaded">100%</progress><span class="tag tag--hatch">Checking contents</span></li>
+            <li><span class="fn">schematic.pdf<small>1.2 MB · Schematic</small></span><progress class="meter" max="100" value="0" aria-label="Rejected">0%</progress><span class="tag tag--red">Rejected</span><span class="why">✕ The file's contents are not a PDF (signature mismatch). Nothing was saved.</span></li>
+          </ul>
+          <div class="scroll-x"><table class="a-table" aria-label="Project files">
+            <thead><tr><th scope="col">File</th><th scope="col">Category</th><th scope="col" class="hide-sm">Size</th><th scope="col">Checks</th><th scope="col">Visibility</th><th scope="col" class="act"><span class="sr-only">Remove</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="mono">ns-001_schematic_rev-a.pdf</th><td>Schematic</td><td class="mono hide-sm">1.2 MB</td><td><span class="tag tag--solid">Passed</span></td><td><span class="seg" role="radiogroup" aria-label="Visibility of ns-001_schematic_rev-a.pdf"><label><input type="radio" name="v1"><span>Private</span></label><label><input type="radio" name="v1" checked><span>Public</span></label></span></td><td class="act"><button class="btn btn--sm" type="button">Remove</button></td></tr>
+              <tr><th scope="row" class="mono">ns-001_kicad-project_rev-a.zip</th><td>EDA source</td><td class="mono hide-sm">2.8 MB</td><td><span class="tag tag--solid">Passed</span></td><td><span class="seg" role="radiogroup" aria-label="Visibility of ns-001_kicad-project_rev-a.zip"><label><input type="radio" name="v2" checked><span>Private</span></label><label><input type="radio" name="v2"><span>Public</span></label></span></td><td class="act"><button class="btn btn--sm" type="button">Remove</button></td></tr>
+              <tr><th scope="row" class="mono">ns-001_gerbers_rev-a.zip</th><td>Gerber</td><td class="mono hide-sm">412 KB</td><td><span class="tag tag--hatch">Checking</span></td><td><span class="seg" role="radiogroup" aria-label="Visibility of ns-001_gerbers_rev-a.zip"><label><input type="radio" name="v3" checked><span>Private</span></label><label><input type="radio" name="v3" disabled><span>Public</span></label></span></td><td class="act"><button class="btn btn--sm" type="button">Remove</button></td></tr>
+            </tbody>
+          </table></div>
+          <p class="help">New files are always private. A file can be made public only after its checks pass.</p>
+        </fieldset>
+
+        <!-- 7 Publish review -->
+        <section id="publish" aria-labelledby="pub-h">
+          <div class="dlg" role="dialog" aria-labelledby="pub-h" aria-modal="false">
+            <header><h3 id="pub-h">Review before publishing NS-001</h3><span class="label">Shown as a dialog</span></header>
+            <div class="body">
+              <div class="cols2">
+                <div><p class="label">Will become public</p>
+                  <ul><li><span>Project page text</span><span>8 sections</span></li><li><span>Images</span><span>4 files</span></li><li><span>ns-001_schematic_rev-a.pdf</span><span>1.2 MB</span></li><li><span>ns-001_bom_rev-a.csv</span><span>14 KB</span></li></ul></div>
+                <div><p class="label">Stays private</p>
+                  <ul><li><span>ns-001_kicad-project_rev-a.zip</span><span>2.8 MB</span></li><li><span>Raw photographs</span><span>6 files</span></li></ul></div>
+              </div>
+              <div class="alert alert--red"><strong>Note</strong><div>Once public, files can be copied by anyone. Unpublishing later removes them from the site and the current repository, but not from people who downloaded them or from Git history.</div></div>
+            </div>
+            <footer><button class="btn" type="button">Cancel</button><button class="btn btn--primary" type="button"><span>Publish now</span><span class="a">→</span></button></footer>
+          </div>
+        </section>
+
+        <!-- 8 Danger zone -->
+        <section id="danger" aria-labelledby="del-h">
+          <div class="dlg dlg--danger" role="dialog" aria-labelledby="del-h" aria-modal="false">
+            <header><h3 id="del-h">Delete NS-001</h3><span class="label">Shown as a dialog</span></header>
+            <div class="body">
+              <p>Deleting removes the project from the vault. It can still be recovered from Git history using the commit ID shown afterwards. Consider <strong>Archive</strong> instead — it hides the project and keeps everything.</p>
+              <div class="form-grid" style="grid-template-columns: 1fr"><div class="field"><label for="conf">Type NS-001 to confirm</label><input id="conf" autocomplete="off"></div></div>
+            </div>
+            <footer><button class="btn" type="button">Archive instead</button><button class="btn btn--danger" type="button" disabled>Delete project</button></footer>
+          </div>
+        </section>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

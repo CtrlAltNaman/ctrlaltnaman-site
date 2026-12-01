@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Design system — CtrlAltNaman</title>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .rules { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); }
+  .rules div { border-top: var(--rule-3); padding-top: 10px; }
+  .rules h3 { font-weight: 750; font-stretch: var(--w-ui); font-size: var(--t-h4); text-transform: uppercase; margin: 6px 0; }
+  .rules p { font-size: var(--t-small); color: var(--ink-2); }
+  .sw { grid-column: 1 / -1; width: 100%; font-size: 14px; }
+  .sw th, .sw td { text-align: left; padding: 8px 12px 8px 0; border-bottom: var(--rule-hair); vertical-align: middle; }
+  .sw thead th { font: 400 var(--t-micro) var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: var(--rule-2); }
+  .sw .chip2 { display: inline-block; width: 64px; height: 28px; border: var(--rule); vertical-align: middle; }
+  .sw code { font: 400 12.5px var(--f-mono); }
+  .type { grid-column: 1 / -1; border-top: var(--rule); }
+  .type > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--gutter); align-items: baseline; padding: 14px 0; border-bottom: var(--rule-hair); }
+  .type .meta { font: 400 var(--t-label)/1.5 var(--f-mono); color: var(--ink-3); }
+  .type .meta b { display: block; color: var(--ink); font-weight: 700; }
+  .space { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; }
+  .space div { display: grid; grid-template-columns: 70px 60px 1fr; gap: 12px; align-items: center; font: 400 12px var(--f-mono); }
+  .space i { display: block; height: 12px; background: var(--ink); }
+  .gallery { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7) var(--gutter); }
+  .gallery > div { display: flex; flex-direction: column; gap: var(--s3); min-width: 0; }
+  .gallery h3 { font: 400 var(--t-label)/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); border-bottom: var(--rule); padding-bottom: 6px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .wide { grid-column: 1 / -1; }
+  .a11y { grid-column: 4 / span 8; }
+  .a11y li { margin: 6px 0; }
+  @media (max-width: 1000px) { .rules { grid-template-columns: 1fr 1fr; } .gallery { grid-template-columns: 1fr; } .type > div { grid-template-columns: 1fr; } .a11y { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .rules { grid-template-columns: 1fr; } .sw .hide-sm { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="mock-bar" role="note"><span>Design system · Sheet rev A</span><span>Reference for Phase 2 — every value lives in tokens.css</span><a href="../index.html">← Design index</a></div>
+
+<div class="frame">
+  <div class="cols" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  <header class="masthead">
+    <a class="wordmark" href="../mockups/home.html"><span class="mod">Ctrl</span><span class="mod">Alt</span>Naman</a>
+    <nav class="nav" aria-label="Design system">
+      <a href="#colour">Colour</a><a href="#type">Type</a><a href="#components">Components</a>
+      <button type="button" data-theme-toggle>Theme: <span data-theme-label>Light</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="zone zone--tight" data-zone="A" aria-labelledby="h-a">
+      <div class="grid">
+        <div class="sec-head"><p class="label">A — Principles</p><h1 id="h-a">The sheet</h1><p class="meta label">Rev A · 2026-12</p></div>
+        <div class="rules">
+          <div><p class="label">01</p><h3>Drawing sheet</h3><p>Every page is a sheet: 12-column grid, numbered columns, lettered zones, a title block at the foot. The frame stays at the edges; content stays clean.</p></div>
+          <div><p class="label">02</p><h3>Monochrome + redline</h3><p>Ink on paper. Red only marks revisions, attention, demo/placeholder content, destructive actions and keyboard focus. Never decoration.</p></div>
+          <div><p class="label">03</p><h3>Honest status</h3><p>Solid = done or verified. Hatched = not done or not verified. Red = problem. Always with words, never colour alone.</p></div>
+          <div><p class="label">04</p><h3>Three faces, three jobs</h3><p>Archivo builds structure. Newsreader carries long reading. B612 Mono labels data. Nothing else.</p></div>
+          <div><p class="label">05</p><h3>Square &amp; ruled</h3><p>No rounded corners, gradients, glows or soft shadows. Hierarchy comes from rule weight: hairline, 1, 2, 3 px.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="B" id="colour" aria-labelledby="h-b">
+      <div class="grid">
+        <div class="sec-head"><p class="label">B — Colour</p><h2 id="h-b">Paper, ink, redline</h2><p class="meta label">Contrast vs paper</p></div>
+        <table class="sw">
+          <thead><tr><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col" class="hide-sm">Use</th><th scope="col">Contrast L / D</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>--paper</code></th><td><span class="chip2" style="background:#f1f0eb"></span> <code>#f1f0eb</code></td><td><span class="chip2" style="background:#151514"></span> <code>#151514</code></td><td class="hide-sm">Background</td><td><code>—</code></td></tr>
+            <tr><th scope="row"><code>--paper-2</code></th><td><span class="chip2" style="background:#e7e6df"></span> <code>#e7e6df</code></td><td><span class="chip2" style="background:#1e1e1c"></span> <code>#1e1e1c</code></td><td class="hide-sm">Hover, raised fills</td><td><code>—</code></td></tr>
+            <tr><th scope="row"><code>--ink</code></th><td><span class="chip2" style="background:#121211"></span> <code>#121211</code></td><td><span class="chip2" style="background:#ebe9e2"></span> <code>#ebe9e2</code></td><td class="hide-sm">Text, heavy rules</td><td><code>16.4 / 15.0</code></td></tr>
+            <tr><th scope="row"><code>--ink-2</code></th><td><span class="chip2" style="background:#46453f"></span> <code>#46453f</code></td><td><span class="chip2" style="background:#b4b2ab"></span> <code>#b4b2ab</code></td><td class="hide-sm">Secondary text</td><td><code>8.4 / 8.6</code></td></tr>
+            <tr><th scope="row"><code>--ink-3</code></th><td><span class="chip2" style="background:#66655f"></span> <code>#66655f</code></td><td><span class="chip2" style="background:#8f8d86"></span> <code>#8f8d86</code></td><td class="hide-sm">Labels, annotations</td><td><code>5.1 / 5.5</code></td></tr>
+            <tr><th scope="row"><code>--hair</code></th><td><span class="chip2" style="background:#cecdc5"></span> <code>#cecdc5</code></td><td><span class="chip2" style="background:#34332f"></span> <code>#34332f</code></td><td class="hide-sm">Hairlines (not text)</td><td><code>—</code></td></tr>
+            <tr><th scope="row"><code>--red</code></th><td><span class="chip2" style="background:#b8281d"></span> <code>#b8281d</code></td><td><span class="chip2" style="background:#ff6b5d"></span> <code>#ff6b5d</code></td><td class="hide-sm">Redline (see rule 02)</td><td><code>5.5 / 6.5</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="C" id="type" aria-labelledby="h-c">
+      <div class="grid">
+        <div class="sec-head"><p class="label">C — Typography</p><h2 id="h-c">Structure, reading, data</h2></div>
+        <div class="type">
+          <div><p class="meta"><b>--t-display</b>Archivo 800 · width 125 · 30–112 px</p><p style="font-weight:800;font-stretch:125%;font-size:clamp(1.8rem,5vw,4.5rem);line-height:.94;text-transform:uppercase;letter-spacing:-.025em">Fabrication</p></div>
+          <div><p class="meta"><b>--t-title</b>Archivo 800 · width 118 · 32–74 px</p><p style="font-weight:800;font-stretch:118%;font-size:var(--t-title);line-height:.98;letter-spacing:-.025em">Drawing register</p></div>
+          <div><p class="meta"><b>--t-h2</b>Archivo 750 · width 118 · 26–50 px</p><p style="font-weight:750;font-stretch:118%;font-size:var(--t-h2);line-height:1.02;letter-spacing:-.02em">Selected boards</p></div>
+          <div><p class="meta"><b>--t-h3</b>Archivo 750 · width 118 · 20–28 px</p><p style="font-weight:750;font-stretch:118%;font-size:var(--t-h3)">Design decisions</p></div>
+          <div><p class="meta"><b>--t-lead</b>Newsreader · 19–23 px</p><p class="lead">A lead paragraph introduces a project in one or two calm sentences.</p></div>
+          <div><p class="meta"><b>--t-read</b>Newsreader · 17–19 px · 68 ch max</p><p class="prose">Long-form case-study text is set in a serif with generous leading so that a hardware engineer can read a full write-up without fatigue.</p></div>
+          <div><p class="meta"><b>--t-body</b>Archivo 400 · 16 px</p><p>Interface text, table cells and form inputs.</p></div>
+          <div><p class="meta"><b>--t-data</b>B612 Mono · 13 px</p><p class="data">62.0 × 40.0 mm · 4L · 1.6 mm · ENIG · NS-001 rev A</p></div>
+          <div><p class="meta"><b>--t-label</b>B612 Mono · 11 px · caps</p><p class="label">Copper layers</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="D" aria-labelledby="h-d">
+      <div class="grid">
+        <div class="sec-head"><p class="label">D — Space &amp; grid</p><h2 id="h-d">4 px base, 12 columns</h2></div>
+        <div class="space">
+          <div><span>--s1</span><span>4</span><i style="width:4px"></i></div>
+          <div><span>--s2</span><span>8</span><i style="width:8px"></i></div>
+          <div><span>--s3</span><span>12</span><i style="width:12px"></i></div>
+          <div><span>--s4</span><span>16</span><i style="width:16px"></i></div>
+          <div><span>--s5</span><span>24</span><i style="width:24px"></i></div>
+          <div><span>--s6</span><span>32</span><i style="width:32px"></i></div>
+          <div><span>--s7</span><span>48</span><i style="width:48px"></i></div>
+          <div><span>--s8</span><span>64</span><i style="width:64px"></i></div>
+          <div><span>--s9</span><span>96</span><i style="width:96px"></i></div>
+        </div>
+        <p class="note" style="margin-top:var(--s6)"><span class="k">Grid</span><span class="v">12 columns · gutter 14–28 px · frame margin 44 px (22 px on phones) · sheet max width 1760 px · breakpoints 640 / 1000 px.</span></p>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="E" id="components" aria-labelledby="h-e">
+      <div class="grid">
+        <div class="sec-head"><p class="label">E — Components</p><h2 id="h-e">Parts library</h2></div>
+        <div class="gallery">
+          <div><h3>Buttons</h3>
+            <div class="row"><a class="btn btn--primary" href="#"><span>Primary</span><span class="a">→</span></a><a class="btn" href="#">Secondary</a><button class="btn btn--danger" type="button">Delete</button><button class="btn" type="button" disabled>Disabled</button><button class="btn btn--sm" type="button">Small</button></div></div>
+          <div><h3>Tags</h3>
+            <div class="row"><span class="tag tag--solid">Verified</span><span class="tag tag--hatch">Not tested</span><span class="tag tag--red">Demo</span><span class="tag">Draft</span><span class="tag tag--plain">Archived</span></div></div>
+          <div class="wide"><h3>Status · four states</h3>
+            <dl class="status3">
+              <div data-state="done"><dt>Design</dt><dd><span class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Released</dd></div>
+              <div data-state="partial"><dt>Validation</dt><dd>Partially tested · 3 of 5</dd></div>
+              <div data-state="pending"><dt>Fabrication</dt><dd>Not fabricated</dd></div>
+            </dl>
+            <dl class="status3" style="grid-template-columns:1fr"><div data-state="issue"><dt>Validation</dt><dd>Issues found · see C-01</dd></div></dl></div>
+          <div class="wide"><h3>Alerts</h3>
+            <div class="alert"><strong>Info</strong><div>A neutral notice in ink.</div></div>
+            <div class="alert alert--red"><strong>Error</strong><div>Something needs attention. The message says what happened and what to do next.</div></div>
+            <div class="alert alert--hatch"><strong><span>Not tested</span></strong><div>A state of absence: nothing has been done yet.</div></div></div>
+          <div><h3>Form fields</h3>
+            <div class="form-grid">
+              <div class="field"><label for="x1">Name</label><input id="x1" value="Naman"></div>
+              <div class="field is-error"><label for="x2">Email</label><input id="x2" value="naman@" aria-invalid="true" aria-describedby="x2e"><span class="err" id="x2e">Enter a complete email address.</span></div>
+              <div class="field select full"><label for="x3">Category</label><select id="x3"><option>Power electronics</option></select></div>
+            </div></div>
+          <div><h3>Segmented · checkbox · progress</h3>
+            <div class="row"><span class="seg" role="radiogroup" aria-label="Visibility"><label><input type="radio" name="vv" checked><span>Private</span></label><label><input type="radio" name="vv"><span>Public</span></label></span>
+              <label class="row" style="font-size:14px"><input type="checkbox" checked> Mark as demo</label></div>
+            <progress class="meter" max="100" value="64" aria-label="Example progress">64%</progress></div>
+          <div class="wide"><h3>Files</h3>
+            <ul class="files">
+              <li><span class="fmt">PDF</span><span class="fn">ns-001_schematic_rev-a.pdf<small>Schematic, 3 sheets</small></span><span class="sz">1.2 MB</span><span class="dl">Download ↓</span></li>
+              <li><span class="fmt">STEP</span><span class="fn">ns-001_board_rev-a.step<small>3D model · GitHub Releases</small></span><span class="sz">8.4 MB</span><span class="dl">Download ↓</span></li>
+            </ul></div>
+          <div class="wide"><h3>Decision record</h3>
+            <article class="decision" aria-label="Example decision"><header><span class="did">D-01</span><span>Reference plane strategy</span><span class="topic">Grounding</span></header>
+              <dl class="adr"><dt>Decision</dt><dd>What was chosen, in one sentence.</dd><dt>Rationale</dt><dd>Why it won.</dd></dl></article></div>
+          <div><h3>Measurement table</h3>
+            <table class="dtable"><thead><tr><th scope="col">ID</th><th scope="col">Measured</th><th scope="col" class="res">Result</th></tr></thead>
+              <tbody><tr><th scope="row">T-01</th><td class="v">3.29 V</td><td class="res"><span class="tag tag--solid">Pass</span></td></tr><tr><th scope="row">T-02</th><td class="v">71 mVpp</td><td class="res"><span class="tag tag--red">Fail</span></td></tr><tr><th scope="row">T-03</th><td class="v">—</td><td class="res"><span class="tag tag--hatch">Not run</span></td></tr></tbody></table>
+            <p class="fine">Example values that show the states only.</p></div>
+          <div><h3>Stack-up</h3>
+            <ol class="stackup" aria-label="Example stack-up"><li class="cu"><span class="nm">L1 · Signal</span><span class="ly">F.Cu</span><span class="band" aria-hidden="true"></span><span class="th">35 µm</span></li><li class="pp"><span class="nm">Prepreg</span><span class="ly">Dielectric</span><span class="band" aria-hidden="true"></span><span class="th">0.21 mm</span></li><li class="core"><span class="nm">Core</span><span class="ly">Dielectric</span><span class="band" aria-hidden="true"></span><span class="th">1.065 mm</span></li></ol></div>
+          <div class="wide"><h3>Record (counted from project data)</h3>
+            <dl class="record"><div><dt>Documented</dt><dd>06</dd></div><div><dt>Fabricated</dt><dd>00</dd></div><div><dt>Assembled</dt><dd>00</dd></div><div><dt>Validated</dt><dd>00</dd></div></dl></div>
+          <div class="wide"><h3>Pager</h3>
+            <div class="pager"><a href="#"><span class="label">← Previous</span><strong>NS-006 · Mixed-signal acquisition board</strong></a><a href="#"><span class="label">Next →</span><strong>NS-002 · Power management board</strong></a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone" data-zone="F" aria-labelledby="h-f">
+      <div class="grid">
+        <div class="sec-head"><p class="label">F — Accessibility</p><h2 id="h-f">Built in, not bolted on</h2></div>
+        <ul class="a11y prose">
+          <li>All text meets WCAG 2.2 AA contrast in both themes (ratios in zone B).</li>
+          <li>Keyboard focus is a 3 px redline outline — always visible, never removed.</li>
+          <li>Status is never shown by colour or hatching alone; every state has words.</li>
+          <li>Buttons and links are at least 32 px tall (44 px for primary actions).</li>
+          <li>Animations are under 200 ms and switch off with “reduce motion”.</li>
+          <li>Pages work without JavaScript; filters and the index highlight are enhancements.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <dl class="titleblock">
+      <div class="t"><dt>Title</dt><dd>CtrlAltNaman — design system</dd></div>
+      <div class="s2"><dt>Drawn</dt><dd>N. Singh</dd></div>
+      <div class="s2"><dt>Dwg no.</dt><dd>NS-DS</dd></div>
+      <div class="s1"><dt>Rev</dt><dd>A</dd></div>
+      <div class="s1"><dt>Sheet</dt><dd>1 / 1</dd></div>
+      <div class="s2"><dt>Date</dt><dd>2026-12-01</dd></div>
+    </dl>
+    <div class="cols cols--bottom" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  </footer>
+</div>
+</body>
+</html>

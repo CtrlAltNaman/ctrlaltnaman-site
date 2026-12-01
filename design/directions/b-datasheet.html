@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direction B — Datasheet · CtrlAltNaman design specimen</title>
+<script src="../theme.js"></script>
+<style>
+@font-face { font-family: "Host Grotesk"; src: url("../fonts/host-grotesk-var.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-var.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+/* ── Tokens: strictly monochrome, no accent ───────────── */
+:root {
+  --bg: #fafaf8;  --ink: #0e0e0e;  --ink-2: #474744;  --ink-3: #686864;
+  --hair: #d8d8d2; --tint: #efefea; --inv-bg: #0e0e0e; --inv-ink: #fafaf8;
+  --read-wght: 400;
+  --pad: clamp(20px, 4vw, 60px); --gap: clamp(14px, 1.7vw, 26px);
+  --f-sans: "Host Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #0f0f0f;  --ink: #ecece8;  --ink-2: #aaaaa5;  --ink-3: #8a8a85;
+  --hair: #2a2a28; --tint: #181817; --inv-bg: #ecece8; --inv-ink: #0f0f0f;
+  --read-wght: 360;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--f-sans); font-kerning: normal; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--bg); }
+h1, h2, h3, h4, p, figure { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 8px; top: 8px; z-index: 20; background: var(--inv-bg); color: var(--inv-ink); padding: 8px 12px; }
+.mono { font-family: var(--f-mono); }
+.specimen-bar { background: var(--inv-bg); color: var(--inv-ink); font: 400 12px/1.4 var(--f-mono); padding: 7px var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 18px; }
+.specimen-bar a { color: inherit; }
+
+.page { max-width: 1480px; margin: 0 auto; padding: 0 var(--pad); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+/* ── Running head (datasheet header) ──────────────────── */
+.runhead { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; padding: 18px 0 14px; border-bottom: 5px solid var(--ink); row-gap: 10px; }
+.brand { grid-column: 1 / span 3; font-weight: 700; font-size: 19px; letter-spacing: -.02em; text-decoration: none; }
+.docid { grid-column: 4 / span 4; font: 400 12px var(--f-mono); color: var(--ink-3); }
+.runhead nav { grid-column: 8 / -1; display: flex; justify-content: flex-end; gap: 22px; flex-wrap: wrap; align-items: baseline; }
+.runhead nav a { font-weight: 500; font-size: 15px; text-decoration: none; }
+.runhead nav a:hover { text-decoration: underline; }
+.runhead nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
+.runhead button { font: 400 12px var(--f-mono); color: inherit; background: none; border: 1px solid var(--ink); padding: 5px 9px; cursor: pointer; }
+.runhead button:hover { background: var(--inv-bg); color: var(--inv-ink); }
+
+/* ── Hero ─────────────────────────────────────────────── */
+.hero { padding: clamp(36px, 6vw, 96px) 0 clamp(36px, 5vw, 72px); border-bottom: 1px solid var(--ink); }
+.hero h1 { grid-column: 1 / -1; font-weight: 620; font-size: clamp(3.2rem, 12.6vw, 13rem); line-height: .84; letter-spacing: -.055em; margin-left: -.04em; }
+.hero .sub { grid-column: 1 / span 6; margin-top: clamp(30px, 4.2vw, 60px); font-weight: 400; font-size: clamp(1.35rem, 2.3vw, 2.15rem); line-height: 1.12; letter-spacing: -.02em; }
+.hero .desc { grid-column: 8 / -1; margin-top: clamp(30px, 4.2vw, 60px); }
+.secno { font: 500 13px var(--f-mono); }
+.hero .desc h2 { font-weight: 650; font-size: 15px; display: flex; gap: 12px; margin-bottom: 10px; }
+.serif { font-family: var(--f-serif); font-weight: var(--read-wght); font-size: 19px; line-height: 1.45; font-optical-sizing: auto; }
+.hero .serif { color: var(--ink-2); }
+.tag-ph { display: inline-block; margin-top: 12px; font: 400 11px var(--f-mono); border: 1px dashed var(--ink-3); color: var(--ink-3); padding: 2px 6px; }
+.hero .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; font-weight: 550; font-size: 15px; }
+
+/* ── Features / Applications / Toolchain ─────────────── */
+.front { padding: clamp(28px, 3.5vw, 48px) 0; border-bottom: 1px solid var(--ink); row-gap: 32px; }
+.front section { grid-column: span 4; }
+.front h2 { font-weight: 650; font-size: 15px; display: flex; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); margin-bottom: 10px; }
+.front ul { list-style: none; margin: 0; padding: 0; }
+.front li { display: grid; grid-template-columns: 18px 1fr; padding: 3px 0; font-size: 16px; line-height: 1.4; }
+.front li::before { content: "–"; color: var(--ink-3); }
+
+/* ── Section headings ─────────────────────────────────── */
+.sec { padding: clamp(48px, 7vw, 112px) 0 0; }
+.sec-h { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-top: 5px solid var(--ink); padding-top: 14px; margin-bottom: clamp(28px, 4vw, 56px); align-items: baseline; }
+.sec-h .secno { grid-column: 1 / span 1; font-size: 14px; }
+.sec-h h2 { grid-column: 2 / span 8; font-weight: 620; font-size: clamp(2rem, 4.6vw, 4.4rem); line-height: .96; letter-spacing: -.045em; }
+.sec-h .aside { grid-column: 10 / -1; text-align: right; font: 400 12px var(--f-mono); color: var(--ink-3); }
+
+/* ── Projects ─────────────────────────────────────────── */
+.proj { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding: 0 0 clamp(36px, 5vw, 72px); margin-bottom: clamp(36px, 5vw, 72px); border-bottom: 1px solid var(--hair); }
+.proj .idx { grid-column: 1 / span 1; font: 500 13px var(--f-mono); padding-top: 6px; }
+.proj figure { grid-column: 2 / span 6; }
+.proj .body { grid-column: 8 / -1; display: flex; flex-direction: column; gap: 14px; }
+.proj.alt figure { grid-column: 7 / -1; grid-row: 1; }
+.proj.alt .body { grid-column: 2 / span 5; grid-row: 1; }
+.ph { aspect-ratio: 4 / 3; border: 1px solid var(--ink); display: grid; place-items: center; text-align: center; font: 400 12px/1.6 var(--f-mono); color: var(--ink-3);
+      background-color: var(--tint); background-image: radial-gradient(var(--hair) 1px, transparent 1.2px); background-size: 12px 12px; }
+.ph span { background: var(--tint); padding: 6px 10px; border: 1px solid var(--hair); }
+figcaption { font: 400 12px/1.5 var(--f-mono); color: var(--ink-3); margin-top: 8px; }
+figcaption b { font-weight: 500; color: var(--ink); }
+.proj h3 { font-weight: 620; font-size: clamp(1.6rem, 2.6vw, 2.6rem); line-height: 1.02; letter-spacing: -.035em; }
+.proj h3 a { text-decoration: none; }
+.proj h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.kv { width: 100%; border-collapse: collapse; font-size: 14px; }
+.kv th, .kv td { text-align: left; padding: 7px 0; border-top: 1px solid var(--hair); vertical-align: baseline; }
+.kv tr:last-child th, .kv tr:last-child td { border-bottom: 1px solid var(--hair); }
+.kv th { font-weight: 500; color: var(--ink-3); width: 38%; }
+.kv td { font-family: var(--f-mono); font-size: 13.5px; }
+.chip { display: inline-block; font: 500 11px/1 var(--f-mono); letter-spacing: .04em; text-transform: uppercase; padding: 6px 8px; background: var(--inv-bg); color: var(--inv-ink); align-self: flex-start; }
+.more { grid-column: 2 / -1; display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; font-size: clamp(1.2rem, 1.8vw, 1.6rem); letter-spacing: -.02em; text-decoration: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 18px 0; }
+.more:hover { background: var(--tint); }
+
+/* ── Spec / revision / download tables ────────────────── */
+.ds-wrap { grid-column: 2 / -1; display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); }
+.ds-wrap h3 { font-weight: 650; font-size: 17px; display: flex; gap: 12px; margin-bottom: 12px; }
+.ds { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ds caption { text-align: left; font: 400 12px var(--f-mono); color: var(--ink-3); caption-side: bottom; padding-top: 8px; }
+.ds thead th { text-align: left; font-weight: 600; font-size: 13px; background: var(--tint); padding: 9px 12px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.ds td, .ds tbody th { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hair); vertical-align: baseline; }
+.ds tbody th { font-weight: 500; }
+.ds td.v { font-family: var(--f-mono); font-size: 14px; white-space: nowrap; }
+.ds td.n { color: var(--ink-2); }
+.ds tr.warn th, .ds tr.warn td { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-weight: 600; }
+.lead { max-width: 68ch; }
+
+/* ── Contact ──────────────────────────────────────────── */
+.contact { padding-bottom: clamp(48px, 7vw, 112px); }
+.contact .copy { grid-column: 2 / span 5; display: flex; flex-direction: column; gap: 18px; }
+.contact form { grid-column: 8 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 26px var(--gap); }
+.f { display: flex; flex-direction: column; gap: 6px; }
+.f.full { grid-column: 1 / -1; }
+.f label { font-weight: 550; font-size: 14px; }
+.f input, .f textarea { font: 400 17px/1.4 var(--f-sans); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 6px 0; resize: vertical; }
+.f input:focus, .f textarea:focus { outline: none; border-bottom-width: 3px; padding-bottom: 4px; }
+.contact .row { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.contact .row p { font: 400 12px var(--f-mono); color: var(--ink-3); }
+.contact button { font: 600 16px var(--f-sans); background: var(--inv-bg); color: var(--inv-ink); border: 0; padding: 14px 22px; cursor: not-allowed; }
+
+.foot { border-top: 1px solid var(--ink); padding: 14px 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; font: 400 12px var(--f-mono); color: var(--ink-3); }
+.foot span:nth-child(2) { text-align: center; }
+.foot span:last-child { text-align: right; }
+
+@media (max-width: 1000px) {
+  .brand { grid-column: 1 / span 6; }
+  .docid { grid-column: 7 / -1; text-align: right; }
+  .runhead nav { grid-column: 1 / -1; justify-content: flex-start; }
+  .runhead button { margin-left: auto; }
+  .hero .sub { grid-column: 1 / -1; }
+  .hero .desc { grid-column: 1 / -1; max-width: 62ch; }
+  .front section { grid-column: 1 / -1; }
+  .sec-h .secno { grid-column: 1 / -1; }
+  .sec-h h2 { grid-column: 1 / span 9; }
+  .sec-h .aside { grid-column: 10 / -1; }
+  .proj .idx { grid-column: 1 / -1; }
+  .proj figure, .proj.alt figure { grid-column: 1 / -1; grid-row: auto; }
+  .proj .body, .proj.alt .body { grid-column: 1 / -1; grid-row: auto; margin-top: 22px; }
+  .more, .ds-wrap { grid-column: 1 / -1; }
+  .contact .copy, .contact form { grid-column: 1 / -1; }
+  .contact form { margin-top: 32px; }
+}
+@media (max-width: 640px) {
+  .docid { display: none; }
+  .brand { grid-column: 1 / -1; }
+  .runhead nav { gap: 16px; }
+  .sec-h h2, .sec-h .aside { grid-column: 1 / -1; text-align: left; }
+  .contact form { grid-template-columns: 1fr; }
+  .contact .row { flex-direction: column; align-items: stretch; }
+  .ds .n { display: none; }
+  .foot { grid-template-columns: 1fr; }
+  .foot span:nth-child(2), .foot span:last-child { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="specimen-bar" role="note">
+  <span>Design specimen · Direction B — “Datasheet”</span>
+  <span>All project content is DEMONSTRATION DATA · external links are placeholders</span>
+  <a href="../index.html">← All directions</a>
+</div>
+
+<div class="page">
+  <header class="runhead">
+    <a class="brand" href="#top">CtrlAltNaman</a>
+    <span class="docid">NS-PORTFOLIO · Rev. 2026.12</span>
+    <nav aria-label="Primary">
+      <a href="#work" aria-current="page">Projects</a>
+      <a href="#hero">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Résumé (PDF)</a>
+      <button type="button" data-theme-toggle>Theme: <span data-theme-label>Light</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" aria-labelledby="name">
+      <div class="grid">
+        <h1 id="name">Naman Singh</h1>
+        <p class="sub">Printed circuit board design and hardware engineering.</p>
+        <div class="desc">
+          <h2><span class="secno">1</span>Description</h2>
+          <p class="serif">Electronics engineering student designing multilayer printed circuit boards — from schematic capture and stack-up planning through fabrication outputs, assembly and bring-up.</p>
+          <span class="tag-ph">Copy placeholder</span>
+          <p class="links"><a href="#">GitHub ↗</a><a href="#">LinkedIn ↗</a><a href="#">Résumé ↓</a><a href="#contact">Contact →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid front">
+      <section aria-labelledby="f2"><h2 id="f2"><span class="secno">2</span>Features</h2>
+        <ul><li>Schematic capture and component selection</li><li>Stack-up planning and multilayer routing</li><li>Power, protection and grounding design</li><li>Fabrication and assembly outputs</li><li>Bring-up, measurement and debugging</li></ul></section>
+      <section aria-labelledby="f3"><h2 id="f3"><span class="secno">3</span>Applications</h2>
+        <ul><li>Embedded systems</li><li>Power electronics</li><li>Motor control and robotics</li><li>Sensor interfaces</li><li>Communication systems</li></ul></section>
+      <section aria-labelledby="f4"><h2 id="f4"><span class="secno">4</span>Toolchain</h2>
+        <ul><li>KiCad</li><li>EasyEDA</li><li>Altium Designer</li><li>OrCAD</li></ul>
+        <span class="tag-ph">Lists are placeholders — confirm</span></section>
+    </div>
+
+    <section class="sec" id="work" aria-labelledby="sp">
+      <div class="grid">
+        <div class="sec-h"><span class="secno">5</span><h2 id="sp">Selected projects</h2><span class="aside">6 entries · demonstration data</span></div>
+
+        <article class="proj" aria-labelledby="p1">
+          <span class="idx">5.1</span>
+          <figure><div class="ph" role="img" aria-label="Placeholder for a top-side board render"><span>FIGURE PENDING<br>top-side render</span></div>
+            <figcaption><b>Figure 5-1.</b> NS-001 top-side render — placeholder.</figcaption></figure>
+          <div class="body">
+            <h3 id="p1"><a href="#spec">ESP32-S3 development board</a></h3>
+            <p class="serif">A demonstration entry showing how a featured project is summarised: what the board is for, the key constraint, and what makes the layout interesting.</p>
+            <table class="kv"><tbody>
+              <tr><th scope="row">Application</th><td>Embedded systems</td></tr>
+              <tr><th scope="row">Layers</th><td>4</td></tr>
+              <tr><th scope="row">Board</th><td>62.0 × 40.0 mm</td></tr>
+              <tr><th scope="row">Platform</th><td>ESP32-S3</td></tr>
+            </tbody></table>
+            <span class="chip">Demonstration · not fabricated</span>
+          </div>
+        </article>
+
+        <article class="proj alt" aria-labelledby="p2">
+          <span class="idx">5.2</span>
+          <figure><div class="ph" role="img" aria-label="Placeholder for a stack-up diagram"><span>FIGURE PENDING<br>stack-up diagram</span></div>
+            <figcaption><b>Figure 5-2.</b> NS-002 six-layer stack-up — placeholder.</figcaption></figure>
+          <div class="body">
+            <h3 id="p2"><a href="#">Multilayer power management board</a></h3>
+            <p class="serif">A demonstration entry. The alternating layout keeps a long list from feeling like a grid of identical cards.</p>
+            <table class="kv"><tbody>
+              <tr><th scope="row">Application</th><td>Power electronics</td></tr>
+              <tr><th scope="row">Layers</th><td>6</td></tr>
+              <tr><th scope="row">Status</th><td>Demonstration</td></tr>
+            </tbody></table>
+            <span class="chip">Demonstration · not fabricated</span>
+          </div>
+        </article>
+
+        <a class="more" href="#"><span>All projects — filter by layers, platform, application</span><span class="mono">06 →</span></a>
+      </div>
+    </section>
+
+    <section class="sec" id="spec" aria-labelledby="ex">
+      <div class="grid">
+        <div class="sec-h"><span class="secno">6</span><h2 id="ex">NS-001 — specifications (excerpt)</h2><span class="aside">How a project page reads</span></div>
+        <div class="ds-wrap">
+          <p class="serif lead">Each project page is written like a datasheet: numbered sections, parameter tables, a revision history and a plain statement of what has and hasn’t been verified.</p>
+          <div>
+            <h3><span class="secno">6.1</span>Board parameters</h3>
+            <table class="ds">
+              <caption>Demonstration values. On real projects, unknown parameters are omitted, never estimated.</caption>
+              <thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col" class="n">Notes</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Dimensions</th><td class="v">62.0 × 40.0 mm</td><td class="n">Four Ø3.2 mm mounting holes</td></tr>
+                <tr><th scope="row">Copper layers</th><td class="v">4</td><td class="n">Signal / GND / Power / Signal</td></tr>
+                <tr><th scope="row">Board thickness</th><td class="v">1.6 mm</td><td class="n">—</td></tr>
+                <tr><th scope="row">Surface finish</th><td class="v">ENIG</td><td class="n">—</td></tr>
+                <tr><th scope="row">Supply</th><td class="v">5 V</td><td class="n">USB-C input</td></tr>
+                <tr class="warn"><th scope="row">Validation</th><td class="v">Not tested</td><td class="n">No board exists; no measurements taken.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3><span class="secno">6.2</span>Revision history</h3>
+            <table class="ds">
+              <thead><tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col" class="n">Changes</th></tr></thead>
+              <tbody><tr><th scope="row">A</th><td class="v">—</td><td class="n">Initial layout (demonstration entry)</td></tr></tbody>
+            </table>
+          </div>
+          <div>
+            <h3><span class="secno">6.3</span>Downloads</h3>
+            <table class="ds">
+              <thead><tr><th scope="col">File</th><th scope="col">Format</th><th scope="col" class="n">Size</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" class="mono">ns-001_schematic_rev-a.pdf</th><td class="v">PDF</td><td class="n">Demo · no file</td></tr>
+                <tr><th scope="row" class="mono">ns-001_gerbers_rev-a.zip</th><td class="v">Gerber ZIP</td><td class="n">Demo · no file</td></tr>
+                <tr><th scope="row" class="mono">ns-001_bom_rev-a.csv</th><td class="v">CSV</td><td class="n">Demo · no file</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contact" id="contact" aria-labelledby="ct">
+      <div class="grid">
+        <div class="sec-h"><span class="secno">7</span><h2 id="ct">Contact</h2><span class="aside">Roles · internships · PCB work</span></div>
+        <div class="copy">
+          <p class="serif">For engineering roles, internships and PCB design work. Messages go directly to my inbox; nothing is stored on this site.</p>
+          <p class="links" style="display:flex;gap:6px 22px;flex-wrap:wrap;font-weight:550"><a href="#">Email ↗</a><a href="#">LinkedIn ↗</a><a href="#">GitHub ↗</a></p>
+        </div>
+        <form aria-label="Contact form (specimen, not connected)" onsubmit="return false">
+          <div class="f"><label for="b-name">Name</label><input id="b-name" name="name" autocomplete="name"></div>
+          <div class="f"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email"></div>
+          <div class="f full"><label for="b-subj">Subject</label><input id="b-subj" name="subject"></div>
+          <div class="f full"><label for="b-msg">Message</label><textarea id="b-msg" name="message" rows="4"></textarea></div>
+          <div class="row"><p>Specimen — this form is not connected yet.</p><button type="submit" disabled>Send message</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><span>CtrlAltNaman — Naman Singh</span><span>© 2026 · Rev. 2026.12</span><span>Page 1 of 1</span></footer>
+</div>
+</body>
+</html>

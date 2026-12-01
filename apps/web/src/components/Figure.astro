@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  figure?: { src: unknown; caption: string; alt: string; source?: string | undefined } | undefined;
+  number?: string;
+  /** Shown when no figure exists yet (hatched "pending" box). */
+  pending?: string;
+  /** Placeholder proportions (CSS classes, so no inline styles are needed under the CSP). */
+  shape?: 'standard' | 'wide' | 'strip' | 'cinema';
+  class?: string | undefined;
+  sizes?: string;
+  eager?: boolean;
+}
+const { figure, number, pending = 'Figure pending', shape = 'standard', class: className, sizes = '(min-width: 1000px) 66vw, 100vw', eager = false } = Astro.props;
+const src = figure?.src as ImageMetadata | undefined;
+---
+<figure class:list={['fig', className]}>
+  {src && figure ? (
+    <Picture src={src} alt={figure.alt} formats={['avif', 'webp']} widths={[480, 800, 1200, 1600].filter((w) => w <= src.width)} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  ) : (
+    <div class:list={['fig-pending', `is-${shape}`]}><span>{pending}<em>Figure pending</em></span></div>
+  )}
+  {(figure || number) && (
+    <figcaption>
+      <span>{number && <b>{number}</b>}{number && figure && ' · '}{figure?.caption}</span>
+      {figure?.source && <span>{figure.source}</span>}
+    </figcaption>
+  )}
+</figure>

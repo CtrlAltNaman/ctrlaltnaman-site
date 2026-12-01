@@ -1,0 +1,55 @@
+/* ==========================================================================
+   CtrlAltNaman — base: fonts, reset, typography, utilities
+   ========================================================================== */
+
+@font-face { font-family: "Archivo";    src: url("../fonts/archivo-var.woff2") format("woff2");    font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-var.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "B612 Mono";  src: url("../fonts/b612-mono-400.woff2") format("woff2");  font-weight: 400; font-display: swap; }
+@font-face { font-family: "B612 Mono";  src: url("../fonts/b612-mono-700.woff2") format("woff2");  font-weight: 700; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--t-body)/1.55 var(--f-sans);
+  font-stretch: var(--w-body);
+  font-kerning: normal;
+  font-synthesis: none;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+table { border-collapse: collapse; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--on-ink); }
+
+/* ── Utilities ──────────────────────────────────────────────────────── */
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 50; background: var(--ink); color: var(--on-ink); padding: 10px 14px; font: 700 var(--t-ui)/1 var(--f-sans); text-transform: uppercase; letter-spacing: .06em; }
+.skip:focus { left: 8px; }
+.label { font: 400 var(--t-label)/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.micro { font: 400 var(--t-micro)/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.mono { font-family: var(--f-mono); }
+.data { font: 400 var(--t-data)/1.45 var(--f-mono); }
+.muted { color: var(--ink-2); }
+.hatch { background-image: repeating-linear-gradient(-45deg, var(--hatch) 0 1px, transparent 1px 6px); }
+
+/* ── Reading text (case studies) ────────────────────────────────────── */
+.lead { font: var(--read-wght) var(--t-lead)/1.4 var(--f-serif); color: var(--ink-2); max-width: var(--measure); }
+.prose { font: var(--read-wght) var(--t-read)/1.6 var(--f-serif); max-width: var(--measure); color: var(--ink); }
+.prose > * + * { margin-top: .85em; }
+.prose h4 { font: 700 var(--t-h4)/1.3 var(--f-sans); font-stretch: var(--w-ui); margin-top: 1.6em; }
+.prose ul, .prose ol { padding-left: 1.3em; margin-block: 0; }
+.prose > * + ul, .prose > * + ol { margin-top: .85em; }
+.prose li + li { margin-top: .3em; }
+.prose code { font: 400 .85em var(--f-mono); background: var(--paper-2); padding: .05em .3em; }
+.prose blockquote { border-left: var(--rule-3); padding-left: var(--s4); color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

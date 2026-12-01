@@ -1,0 +1,17 @@
+---
+import type { Site } from '@ctrlaltnaman/content';
+interface Props { site: Site }
+const { site } = Astro.props;
+const path = Astro.url.pathname;
+const inProjects = path.startsWith('/projects/');
+---
+<header class="masthead">
+  <a class="wordmark" href="/" aria-label={`${site.brand} — home`}><span class="mod">Ctrl</span><span class="mod">Alt</span>Naman</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="/projects/" aria-current={inProjects ? 'page' : undefined}>Projects</a>
+    <a href="/#about">About</a>
+    <a href="/#contact">Contact</a>
+    {site.links.resume && <a href={`/${site.links.resume}`}>Résumé ↓</a>}
+    <button type="button" data-theme-toggle data-requires-js>Theme: <span data-theme-label>Light</span></button>
+  </nav>
+</header>

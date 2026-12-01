@@ -1,0 +1,15 @@
+# DEMONSTRATION DATA — this board was not designed, fabricated or tested by Naman Singh.
+schema: 1
+id: NS-004
+title: Sensor interface board
+summary: Demonstration entry. A conditioning front-end for analogue and I²C sensors.
+demo: true
+date: 2026-05
+category: Sensor interfaces
+application: Test & measurement
+complexity: C2
+platform: RP2040
+status:
+  design: released
+specs:
+  layers: 4

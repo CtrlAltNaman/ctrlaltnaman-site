@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { DESIGN_STAGES, MANUFACTURING, COMPLEXITY, LABELS } from '@ctrlaltnaman/content';
+import { loadContent } from '../../lib/content';
+
+const { site, projects } = await loadContent();
+const data = projects.map((p) => p.data);
+const count = (pred: (d: (typeof data)[number]) => boolean) => data.filter(pred).length;
+const present = <T,>(values: (T | undefined)[]) => [...new Set(values.filter((v): v is T => v !== undefined))];
+const bucket = (l?: number) => (l === undefined ? undefined : l >= 8 ? '8+' : String(l));
+
+type Option = { value: string; label: string; n: number };
+type Facet = { name: string; legend: string; options: Option[] };
+
+const facets: Facet[] = [
+  {
+    name: 'category', legend: 'Category',
+    options: site.categories.filter((c) => data.some((d) => d.category === c)).map((c) => ({ value: c, label: c, n: count((d) => d.category === c) })),
+  },
+  {
+    name: 'application', legend: 'Application',
+    options: present(data.map((d) => d.application)).sort().map((a) => ({ value: a, label: a, n: count((d) => d.application === a) })),
+  },
+  {
+    name: 'layers', legend: 'Copper layers',
+    options: present(data.map((d) => bucket(d.specs?.layers))).sort((a, b) => parseInt(a) - parseInt(b)).map((l) => ({ value: l, label: `${l} layers`, n: count((d) => bucket(d.specs?.layers) === l) })),
+  },
+  {
+    name: 'complexity', legend: 'Complexity',
+    options: COMPLEXITY.map((c) => ({ value: c, label: c, n: count((d) => d.complexity === c) })),
+  },
+  {
+    name: 'platform', legend: 'Platform',
+    options: [
+      ...present(data.map((d) => d.platform)).sort().map((v) => ({ value: v, label: v, n: count((d) => d.platform === v) })),
+      ...(data.some((d) => !d.platform) ? [{ value: 'None', label: 'No microcontroller', n: count((d) => !d.platform) }] : []),
+    ],
+  },
+  {
+    name: 'design', legend: 'Design status',
+    options: DESIGN_STAGES.map((s) => ({ value: s, label: LABELS.design[s], n: count((d) => d.status.design === s) })),
+  },
+  {
+    name: 'fab', legend: 'Manufacturing',
+    options: MANUFACTURING.map((s) => ({ value: s, label: LABELS.manufacturing[s], n: count((d) => d.status.manufacturing === s) })),
+  },
+].filter((f) => f.options.length > 0);
+
+const anyDemo = data.some((d) => d.demo);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base title="Projects" description={`All PCB projects by ${site.owner}: stack-up, platform and an honest fabrication and validation status for every board.`} sheet={{ title: `${site.brand} — drawing register`, dwg: `${site.projectPrefix}-REG` }}>
+  <section class="zone zone--tight" data-zone="A" aria-labelledby="pg-h">
+    <div class="grid">
+      <div class="sec-head">
+        <nav class="crumbs label" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Projects</li></ol></nav>
+        <h1 id="pg-h">Drawing register</h1>
+        <p class="meta label">{pad(projects.length)} entries{anyDemo && ' · demo'}</p>
+      </div>
+      <p class="intro lead">Every board, with its stack-up, platform and an honest status. Filter by what matters to you — the address bar keeps your filters, so you can share the link.</p>
+    </div>
+  </section>
+
+  <section class="zone" data-zone="B" aria-label="Project list">
+    <div class="grid">
+      <details class="filters" open data-filters-panel data-requires-js>
+        <summary>Filters <span class="mono" data-active-count></span></summary>
+        <form class="fbody" data-filters role="search" aria-label="Filter projects">
+          <div class="search"><label class="sr-only" for="q">Search projects</label><input id="q" name="q" type="search" placeholder="Search — title, part, platform" autocomplete="off" maxlength="80" /></div>
+          {facets.map((f) => (
+            <fieldset class="facet" data-legend={f.legend}>
+              <legend><span>{f.legend}</span></legend>
+              {f.options.map((o) => (
+                <label class:list={[o.n === 0 && 'is-empty']}><input type="checkbox" name={f.name} value={o.value} /><span>{o.label}</span><span class="n">{o.n}</span></label>
+              ))}
+              {f.name === 'complexity' && (
+                <details class="legend"><summary>What C1–C4 mean</summary>
+                  <dl>{COMPLEXITY.map((c) => <><dt>{c}</dt><dd>{site.complexity[c]}</dd></>)}</dl>
+                </details>
+              )}
+            </fieldset>
+          ))}
+          <button class="btn btn--sm clear" type="button" data-clear disabled><span>Clear all filters</span><span class="a">×</span></button>
+        </form>
+      </details>
+
+      <div class="results">
+        <div class="toolbar">
+          <p class="count" data-count aria-live="polite">{projects.length} of {projects.length} projects</p>
+          <div class="sort" data-requires-js><label class="label" for="sort">Sort</label>
+            <select id="sort" data-sort>
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="name">Name A–Z</option>
+              <option value="complexity">Complexity</option>
+            </select>
+          </div>
+        </div>
+        <div class="chips" data-chips></div>
+        <table class="register" data-projects>
+          <caption class="sr-only">Projects, newest first</caption>
+          <thead><tr><th scope="col" class="thumb"><span class="sr-only">Image</span></th><th scope="col">No.</th><th scope="col">Title</th><th scope="col" class="opt opt-wide">Category</th><th scope="col">Layers</th><th scope="col" class="opt">Platform</th><th scope="col" class="opt">Cx</th><th scope="col">Status</th></tr></thead>
+          <tbody>{projects.map((e) => <ProjectRow entry={e} withThumb withFacets showComplexity />)}</tbody>
+        </table>
+        <div class="empty" data-empty hidden><strong>No boards match.</strong><p class="muted">Remove a filter or clear the search.</p></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { initFilters } from '../../scripts/filters';
+    initFilters();
+  </script>
+</Base>

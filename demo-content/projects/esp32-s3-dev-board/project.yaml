@@ -1,0 +1,131 @@
+# DEMONSTRATION DATA — this board was not designed, fabricated or tested by Naman Singh.
+# Values show the format only; text is written as guidance for real projects.
+schema: 1
+id: NS-001
+title: ESP32-S3 development board
+summary: Demonstration entry. A USB-C powered development board with native USB and broken-out GPIO.
+demo: true
+featured: true
+date: 2026-11
+revision: A
+category: Custom development boards
+application: Prototyping
+complexity: C2
+platform: ESP32-S3
+role: Schematic and layout (placeholder)
+team: Solo (placeholder)
+tools: [KiCad]
+
+status:
+  design: layout
+  manufacturing: not-fabricated
+  validation: not-tested
+
+hero: F-01
+
+overview: |
+  Placeholder text, written as guidance. Open with the problem in two or three
+  sentences: who needs this board, what it replaces, and what makes it non-trivial.
+
+  Then describe the board at a high level — the main blocks (power entry,
+  regulation, microcontroller, interfaces) and how they connect.
+
+objectives:
+  problem: >-
+    Placeholder. State the problem the board solves in one paragraph, without
+    describing the solution yet.
+  goals:
+    - Placeholder objective — a measurable goal such as a size, a supply range or an interface.
+    - Placeholder objective.
+    - Placeholder objective.
+  requirements:
+    - { id: R-01, text: Operates from 5 V USB-C input, verifiedBy: Bench supply and multimeter, status: not-verified }
+    - { id: R-02, text: Native USB enumerates on a host PC, verifiedBy: Host PC, status: not-verified }
+    - { id: R-03, text: Board outline within 65 × 45 mm, verifiedBy: Layout design-rule check, status: met-in-design }
+  constraints:
+    - Placeholder — cost, size, fabrication-house capability, part availability.
+
+specs:
+  width: 62.0
+  height: 40.0
+  layers: 4
+  thickness: 1.6
+  copperOuter: 1
+  copperInner: 0.5
+  material: FR-4
+  finish: ENIG
+  voltage: 5 V (USB-C)
+  mainComponents: [ESP32-S3 module, 3.3 V LDO regulator, USB ESD protection]
+  connectors: [USB-C, 2 × 20 pin headers]
+  stackup:
+    - { name: Solder mask, type: mask, layer: Top }
+    - { name: L1 · Signal, type: copper, layer: F.Cu, thickness: 35 µm }
+    - { name: Prepreg, type: prepreg, thickness: 0.21 mm }
+    - { name: L2 · Ground, type: copper, layer: In1.Cu, thickness: 17.5 µm }
+    - { name: Core, type: core, thickness: 1.065 mm }
+    - { name: L3 · Power, type: copper, layer: In2.Cu, thickness: 17.5 µm }
+    - { name: Prepreg, type: prepreg, thickness: 0.21 mm }
+    - { name: L4 · Signal, type: copper, layer: B.Cu, thickness: 35 µm }
+    - { name: Solder mask, type: mask, layer: Bottom }
+  impedance:
+    - { net: USB D+ / D−, target: 90 Ω differential, geometry: From the fabrication house calculator }
+
+figures:
+  - id: F-01
+    src: images/outline-drawing.png
+    kind: mechanical
+    caption: Board outline in millimetres — demonstration drawing, not a real layout
+    alt: Line drawing of a 62 by 40 millimetre rectangular board with four corner mounting holes and a hatched antenna keep-out area.
+    source: Drawn for the demonstration
+
+decisions:
+  - id: D-01
+    title: Reference plane strategy
+    topic: grounding
+    decision: Placeholder. What was chosen, in one sentence.
+    alternatives: The options that were considered and rejected.
+    rationale: Why this option won — constraints, trade-offs, references to datasheets or application notes.
+    outcome: What testing later showed — or “not yet tested”.
+  - id: D-02
+    title: Linear regulator or buck converter
+    topic: power
+    decision: Placeholder.
+    rationale: Placeholder.
+  - id: D-03
+    title: USB ESD protection placement
+    topic: protection
+    decision: Placeholder.
+    rationale: Placeholder.
+
+manufacturing:
+  fabSpec:
+    - { parameter: Layers, value: "4" }
+    - { parameter: Min. track / space, value: 0.127 / 0.127 mm }
+    - { parameter: Min. drill, value: 0.30 mm }
+    - { parameter: Impedance control, value: Requested }
+
+testing:
+  setup: >-
+    Placeholder. Describe the bench: supply, instruments, probes, firmware used
+    for bring-up. Results are recorded only from real measurements.
+  tests:
+    - { id: T-01, check: "Rail resistance to GND, unpowered", method: Multimeter, expected: "> 1 kΩ" }
+    - { id: T-02, check: "3V3 rail, no load", method: Multimeter, expected: 3.3 V ± 3 % }
+    - { id: T-03, check: USB enumeration, method: Host PC, expected: Enumerates }
+    - { id: T-04, check: 3V3 ripple under Wi-Fi load, method: Oscilloscope, expected: "< 50 mVpp" }
+
+challenges:
+  - id: C-01
+    problem: Placeholder — what went wrong or what was hard.
+    investigation: How it was debugged — measurements, hypotheses, what was ruled out.
+    change: What was changed in the next revision.
+    lesson: What you would do differently from the start.
+
+improvements:
+  - Placeholder.
+
+files:
+  - label: Download-list test file
+    description: Exists only to test the download list. Not engineering data.
+    kind: other
+    path: files/download-test.csv
